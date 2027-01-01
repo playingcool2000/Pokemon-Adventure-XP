@@ -1,18 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pokemon Adventure XP</title>
-<style>
-body{margin:0;font-family:Arial,sans-serif;background:#0f172a;color:#fff;text-align:center;padding:40px 16px}
-h1{color:#facc15}
-p{color:#e2e8f0}
-</style>
-</head>
-<body>
-<h1>Pokemon Adventure XP</h1>
-<p>Full Jhoto Region Guide</p>
-<p>Website is working.</p>
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pokemon Adventure XP</title><style>body{margin:0;font-family:Arial;background:#0f172a;color:#fff}header{padding:24px;text-align:center}h1{color:#facc15;margin:0}.wrap{max-width:900px;margin:auto;padding:16px}.card{background:#1e293b;border-radius:16px;padding:16px;margin:16px 0}img{width:100%;border-radius:12px;cursor:zoom-in}button,input,select{padding:10px;border-radius:8px;border:0;margin:4px}button{background:#facc15;font-weight:bold}.grid{display:flex;flex-wrap:wrap;gap:8px}.grid button{background:#334155;color:#fff}dialog{border:0;background:transparent}dialog img{max-width:95vw}</style></head><body><header><h1>Pokemon Adventure XP</h1><p>Full Jhoto Region Guide</p></header><div class="wrap"><div class="card"><h2>Full Jhoto Index</h2><div class="grid" id="index"></div></div><div class="card" id="area"></div></div><dialog id="zoom"><img id="zoomImg"></dialog><script>
+const areas=["Newbark Town","Cherrygrove City",...Array.from({length:25},(_,i)=>"Route "+(26+i))];
+const desc={"Newbark Town":"Locked area. Header and place photos will be added here exactly as approved.","Cherrygrove City":"Locked area. Header and place photos will be added here exactly as approved.","Route 29":"Route 29 connects Newbark Town south Route 29 Gate to Cherrygrove City north Route 29 Gate. Windmill Hill is west, Windmill Turbines are northeast, and Route 26 branches east toward Tohjo Falls."};
+function show(name){let extra=name==="Route 29"?`<img src="route29.webp" onclick="zoom.src=this.src;zoom.showModal()"><h3>Dex Nav</h3><select id="time"><option>Day</option><option>Night</option><option>Special Encounter</option></select><select id="gen" onchange="fillPoke()"><option value="0">Gen 1-9</option><option value="1">Gen 1</option><option value="2">Gen 2</option><option value="3">Gen 3</option><option value="4">Gen 4</option><option value="5">Gen 5</option><option value="6">Gen 6</option><option value="7">Gen 7</option><option value="8">Gen 8</option><option value="9">Gen 9</option></select><select id="poke"><option>Loading Pokemon Gen 1-9...</option></select><button onclick="addPoke()">Add</button><div id="dex"></div>`:"";area.innerHTML=`<h2>${name}</h2><p>${desc[name]||"Description coming soon."}</p>${extra}`;if(name==="Route 29"){renderDex();loadPoke()}}
+let allPoke=[];const ranges=[[1,151],[152,251],[252,386],[387,493],[494,649],[650,721],[722,809],[810,905],[906,1025]];async function loadPoke(){if(allPoke.length)return fillPoke();let r=await fetch("https://pokeapi.co/api/v2/pokemon?limit=1025");let j=await r.json();allPoke=j.results.map((x,i)=>({id:i+1,name:x.name.replace(/-/g," ").replace(/\b\w/g,c=>c.toUpperCase())}));fillPoke()}function fillPoke(){let g=+gen.value;let list=g?allPoke.filter(x=>x.id>=ranges[g-1][0]&&x.id<=ranges[g-1][1]):allPoke;poke.innerHTML=list.map(x=>`<option>#${String(x.id).padStart(4,"0")} ${x.name}</option>`).join("")}
+function getDex(){return JSON.parse(localStorage.getItem("route29dex")||"[]")}function renderDex(){dex.innerHTML=getDex().map((x,i)=>`<p>${x.time}: <b>${x.name}</b> <button onclick="delPoke(${i})">Delete</button></p>`).join("")}function addPoke(){if(!poke.value)return;let d=getDex();d.push({time:time.value,name:poke.value});localStorage.setItem("route29dex",JSON.stringify(d));renderDex()}function delPoke(i){let d=getDex();d.splice(i,1);localStorage.setItem("route29dex",JSON.stringify(d));renderDex()}
+index.innerHTML=areas.map(a=>`<button onclick="show('${a}')">${a}</button>`).join("");show("Route 29");zoom.onclick=()=>zoom.close();
+</script></body></html>
