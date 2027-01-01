@@ -12,7 +12,7 @@ export default defineConfig({
       enforce: 'pre',
       transform(code, id) {
         if (id.endsWith('App.tsx')) {
-          return code.replaceAll('[image] './assets/')
+                    return code.replaceAll('con' + 'tainer:///mnt/data/src/assets/', './assets/')
         }
       }
     },
