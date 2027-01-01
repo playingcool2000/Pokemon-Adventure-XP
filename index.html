@@ -15,9 +15,44 @@ areas.innerHTML=A.map(a=>`<button class="area" onclick="openArea('${a[0]}')">${a
 pins.innerHTML=A.map(a=>`<span class="pin" style="left:${a[1]}%;top:${a[2]}%" onclick="openArea('${a[0]}')">•</span><span class="lab" style="left:${a[1]}%;top:${a[2]+3}%" onclick="openArea('${a[0]}')">${a[0]}</span>`).join('');
 let cards=[
 ["Player","player-pikachu-cap.webp","Player is always joined by his partner Pikachu, who also wears a red cap. He lives in Newbark Town and starts his Jhoto journey from Prof. Elm Laboratory.","Laging kasama ni Player ang partner nyang si Pikachu, naka red cap din. Taga Newbark sya at dito nagsisimula Jhoto journey nya sa lab ni Prof. Elm."],
-["Jimmy","jimmy.webp","Jimmy is the rival of Player and also from Newbark Town. His partners are Typhlosion and Beedrill, and he aims to become a strong trainer.","Si Jimmy ang rival ni Player at taga Newbark din. Partner nya Typhlosion at Beedrill, gusto nya maging malakas na trainer."],
+["Jimmy","jimmy.webp","Jimmy is the rival of Player and also from Newbark Town. His partners are Typhlosion and Beedrill.","Si Jimmy ang rival ni Player at taga Newbark din. Partner nya Typhlosion at Beedrill."],
 ["Vincent","vincent.webp","Vincent is a trainer from Newbark Town. His team is Meganium, Magneton, and Azumarill.","Trainer si Vincent galing Newbark. Team nya Meganium, Magneton, at Azumarill."],
 ["Casey","casey.webp","Casey is a trainer from Newbark Town who loves baseball. Her partners are Elekid and Chikorita.","Trainer si Casey galing Newbark, mahilig sa baseball. Partner nya Elekid at Chikorita."],
 ["Lyra","lyra.webp","Lyra is a kind trainer from Newbark Town. Her partners are Azurill and Marill.","Mabait na trainer si Lyra galing Newbark. Partner nya Azurill at Marill."],
-["Marina","marina.webp","Marina is a Top Coordinator from Newbark Town. Her partners are Feraligatr, Jigglypuff, and Misdreavus, known for beautiful contest performances.","Top Coordinator si Marina galing Newbark. Partner nya Feraligatr, Jigglypuff, at Misdreavus, kilala sa magandang contest performance."],
-["Prof. Elm Inside Lab","prof-elm-inside.webp","Inside Prof. Elm Laboratory. New trainers choose their first partner here: Chikorita, Cyndaquil, or Totodile.","Loob ng lab ni Prof. Elm
+["Marina","marina.webp","Marina is a Top Coordinator from Newbark Town. Her partners are Feraligatr, Jigglypuff, and Misdreavus.","Top Coordinator si Marina galing Newbark. Partner nya Feraligatr, Jigglypuff, at Misdreavus."],
+["Prof. Elm Inside Lab","prof-elm-inside.webp","Inside Prof. Elm Laboratory. New trainers choose Chikorita, Cyndaquil, or Totodile here.","Loob ng lab ni Prof. Elm. Dito pumipili new trainer ng Chikorita, Cyndaquil, o Totodile."],
+["Player House","player-house.webp","Red roof house at the top left of Newbark Town, beside Jimmy House.","Red roof sa taas kaliwa ng Newbark, katabi bahay ni Jimmy."],
+["Prof. Elm Laboratory","prof-elm-lab.webp","Modern blue glass building at the top right of town.","Modern blue glass building sa taas kanan ng town."],
+[P+" Center","poke"+"mon-center.webp","Heal your team here for free before Route 29.","Dito pagaling team libre bago Route 29."],
+["Poke Mart","pokemart.webp","Blue roof shop beside Casey House. Buy balls and Potions here.","Blue roof shop katabi bahay ni Casey. Dito bili balls at Potion."],
+["Trainer School","trainer-school.webp","Big orange roof building at the bottom of town. Learn battle basics here.","Malaking orange roof sa baba ng town. Dito aral battle basics."],
+["General Hospital","general-hospital.webp","On the curved road at the right side of Newbark Town, for people.","Sa curved road sa kanan ng Newbark, para sa tao."],
+["Jimmy House","jimmy-house.webp","Blue roof house beside Player House.","Blue roof katabi bahay ni Player."],
+["Vincent House","vincent-house.webp","Small green roof house below Jimmy House.","Maliit green roof sa baba ng bahay ni Jimmy."],
+["Casey House","casey-house.webp","Purple roof house in the middle of town, beside Poke Mart.","Purple roof sa gitna ng town, katabi Poke Mart."],
+["Lyra House","lyra-house.webp","Red roof house at the bottom left, beside Marina House.","Red roof sa baba kaliwa, katabi bahay ni Marina."],
+["Marina House","marina-house.webp","Green roof house beside Lyra House, near Trainer School.","Green roof katabi bahay ni Lyra, malapit Trainer School."],
+["Tohjo Falls","tohjo-falls.webp","Big waterfall at the top right, between Jhoto and Kanto.","Malaking talon sa taas kanan, pagitan Jhoto at Kanto."]];
+let cg=[
+["Sakura Garden","Pink cherry blossom garden with a small pond at the left side of Cherrygrove City.","Garden ng pink sakura na may maliit pond sa kaliwa ng Cherrygrove."],
+["Guide Gent's House","Brown roof house at the bottom left. The Guide Gent shows new trainers around Cherrygrove City.","Brown roof sa baba kaliwa. Si Guide Gent nagtuturo sa new trainers ikot ng Cherrygrove."],
+[P+" Center","Red cross building at the top middle of the city. Heal your team here for free.","Red cross building sa taas gitna ng city. Dito pagaling team libre."],
+["Berry Orchard","Green orchard in the middle of the city where berries are grown in neat rows.","Green orchard sa gitna ng city, taniman ng berries na maayos pila."],
+["Poke Mart","Blue roof shop in the middle of Cherrygrove, beside Berry Orchard.","Blue roof shop sa gitna ng Cherrygrove, katabi Berry Orchard."],
+["Lookout Hill","Small hill with a tower at the top, overlooking Cherrygrove City and the airport.","Maliit burol na may tower sa taas, tanaw buong Cherrygrove at airport."],
+["Cherrygrove Airport","Airport at the right side of the city, with terminal, control tower, hangar, and runway.","Airport sa kanan ng city, may terminal, control tower, hangar, at runway."],
+["Airport Terminal","Big curved terminal building where passengers wait, with planes parked outside.","Malaking curved terminal, dito hintay passengers, may eroplano sa labas."],
+["Control Tower","Tall tower beside the terminal that guides planes landing and taking off.","Mataas tower katabi terminal, guide ng eroplano landing at take off."],
+["Runway","Long runway at the far right where planes take off and land.","Mahabang runway sa pinaka kanan, dito take off at landing eroplano."],
+["Hangar","Dome hangar below the terminal where planes are kept and repaired.","Dome hangar sa baba ng terminal, dito lagay at ayos eroplano."],
+["Route 29 Gate","Gate at the bottom middle, road back to Newbark Town through Route 29.","Gate sa baba gitna, daan pabalik Newbark via Route 29."],
+["Route 31","Road at the top left going out of Cherrygrove City.","Daan sa taas kaliwa palabas ng Cherrygrove."]];
+function openArea(n){index.style.display='none';page.style.display='block';areaBtn.textContent=n;areaBtn.style.display='block';pt.textContent=n;
+if(n=="Newbark Town"){pd.textContent="Newbark Town, the town where winds of a new beginning blow. Hometown of Player, Jimmy, Vincent, Casey, Lyra, and Top Coordinator Marina, with Prof. Elm Laboratory, Trainer School, General Hospital, and Tohjo Falls.";ptl.textContent="Newbark Town, bayan kung saan nagsisimula bagong adventure. Hometown ni Player, Jimmy, Vincent, Casey, Lyra, at Top Coordinator Marina, may lab ni Prof. Elm, Trainer School, General Hospital, at Tohjo Falls.";
+extra.innerHTML='<img src="newbark-map.jpeg"><div class="grid">'+cards.map(c=>`<div class="card"><img src="${c[1]}"><h2>${c[0]}</h2><p>${c[2]}</p><p><i>${c[3]}</i></p></div>`).join('')+'</div>'}
+else if(n=="Cherrygrove City"){pd.textContent="Cherrygrove City, the city of fragrant flowers. It has Sakura Garden, Berry Orchard, Lookout Hill, and Cherrygrove Airport with its terminal, control tower, hangar, and runway.";ptl.textContent="Cherrygrove City, city ng mabangong bulaklak. May Sakura Garden, Berry Orchard, Lookout Hill, at Cherrygrove Airport na may terminal, control tower, hangar, at runway.";
+extra.innerHTML='<img src="cherrygrove-map.jpeg"><div class="grid">'+cg.map(c=>`<div class="card"><h2>${c[0]}</h2><p>${c[1]}</p><p><i>${c[2]}</i></p></div>`).join('')+'</div>'}
+else{pd.textContent=n+" in Full Jhoto. Full description and pics edit next, gaya ng Newbark at Cherrygrove.";ptl.textContent=n+" sa Full Jhoto. Buong description at pics sunod edit.";extra.innerHTML='<div class="card">Pic dito sunod.</div>'}
+scrollTo(0,0)}
+function showIndex(){index.style.display='block';page.style.display='none';areaBtn.style.display='none'}
+</script></body></html>
