@@ -65,12 +65,9 @@ import pokemonCenterUrl from "container:///mnt/data/src/assets/197bf8ba8830493f-
 import pokeMartUrl from "container:///mnt/data/src/assets/c47216777f653dce-image_458369e8fb31.webp";
 // @ts-ignore - supplied local asset
 import generalHospitalUrl from "container:///mnt/data/src/assets/bc36ad4382d07a05-image_6f81ffda4b03.webp";
-/* The repo-root photo files for the remaining Newbark places
-   (trainer-school, jimmy-house, vincent-house, casey-house, lyra-house,
-   marina-house, tohjo-falls) and all Cherrygrove photos are not supplied
-   in this container. The full-size originals that are here push the
-   artifact over the publish size limit, so those cards keep the
-   missing-photo fallback until the optimized repo files are sent. */
+/* The remaining Newbark place photos and all Cherrygrove photos are
+   plain filename strings in the img field below (e.g.
+   "trainer-school.webp"), rendered directly as the img src. */
 
 
 /* ---------------------------------- data --------------------------------- */
@@ -263,6 +260,7 @@ const NEWBARK_PLACES: GuideCard[] = [
   },
   {
     name: "Pokemon Trainer School",
+    img: "trainer-school.webp",
     en: "Young Trainers learn the basics of battles, types, and caring for Pokemon here.",
     tl: "Dito natututunan ng mga batang Trainer ang basics ng laban, types, at pag-aalaga ng Pokemon.",
   },
@@ -274,31 +272,37 @@ const NEWBARK_PLACES: GuideCard[] = [
   },
   {
     name: "Jimmy House",
+    img: "jimmy-house.webp",
     en: "Jimmy's home, not far from Player House in the heart of town.",
     tl: "Ang bahay ni Jimmy, malapit lang sa Player House sa gitna ng bayan.",
   },
   {
     name: "Vincent House",
+    img: "vincent-house.webp",
     en: "Vincent's home, where he plans his next battle strategy.",
     tl: "Ang bahay ni Vincent, kung saan niya pinaplano ang susunod niyang strategy sa laban.",
   },
   {
     name: "Casey House",
+    img: "casey-house.webp",
     en: "Casey's home, full of energy — just like Casey and her Pokemon.",
     tl: "Ang bahay ni Casey, puno ng sigla — katulad ni Casey at ng Pokemon niya.",
   },
   {
     name: "Lyra House",
+    img: "lyra-house.webp",
     en: "Lyra's cozy home, where Azurill and Marill love to play.",
     tl: "Ang maaliwalas na bahay ni Lyra, kung saan gustong-gustong maglaro nina Azurill at Marill.",
   },
   {
     name: "Marina House",
+    img: "marina-house.webp",
     en: "Marina's home, where the Top Coordinator practices for her next contest.",
     tl: "Ang bahay ni Marina, kung saan nag-eensayo ang Top Coordinator para sa susunod niyang contest.",
   },
   {
     name: "Tohjo Falls",
+    img: "tohjo-falls.webp",
     en: "A roaring waterfall east of Newbark Town, on the way toward the Indigo Plateau.",
     tl: "Isang malakas na talon sa silangan ng Newbark Town, papunta sa Indigo Plateau.",
   },
@@ -307,36 +311,43 @@ const NEWBARK_PLACES: GuideCard[] = [
 const CHERRYGROVE_PLACES: GuideCard[] = [
   {
     name: "Sakura Garden",
+    img: "sakura-garden.webp",
     en: "A garden of cherry blossoms where petals drift over the paths in the fragrant breeze.",
     tl: "Isang hardin ng cherry blossoms kung saan lumilipad ang mga talulot sa mabangong hangin.",
   },
   {
     name: "Pokemon Center",
+    img: "cherrygrove-pokemon-center.webp",
     en: "Heal your Pokemon here for free and rest before heading to Route 30.",
     tl: "Pagalingin dito nang libre ang Pokemon mo at magpahinga bago pumunta sa Route 30.",
   },
   {
     name: "Lookout Hill",
+    img: "lookout-hill.webp",
     en: "A hill by the sea with a wide view over Cherrygrove City and the water beyond.",
     tl: "Isang burol sa tabi ng dagat na may malawak na tanawin ng Cherrygrove City at ng tubig sa malayo.",
   },
   {
     name: "Guide Gent's House",
+    img: "guide-gent-house.webp",
     en: "Home of the kind Guide Gent, who shows new Trainers around the city.",
     tl: "Bahay ng mabait na si Guide Gent, na naglilibot sa mga bagong Trainer sa lungsod.",
   },
   {
     name: "Berry Orchard",
+    img: "berry-orchard.webp",
     en: "Rows of Berry trees where Trainers can pick fresh Berries for the road.",
     tl: "Mga hanay ng Berry trees kung saan makakapitas ang mga Trainer ng sariwang Berries para sa biyahe.",
   },
   {
     name: "Poke Mart",
+    img: "cherrygrove-poke-mart.webp",
     en: "Buy Poke Balls, Potions, and other supplies for the journey ahead.",
     tl: "Bumili ng Poke Balls, Potions, at iba pang gamit para sa darating na paglalakbay.",
   },
   {
     name: "Cherrygrove Airport",
+    img: "airport-terminal.webp",
     en: "The city's airport terminal, where flights arrive and depart from Cherrygrove.",
     tl: "Ang airport terminal ng lungsod, kung saan dumarating at umaalis ang mga flight mula Cherrygrove.",
   },
@@ -1985,13 +1996,17 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
      Pokemon rows in `collection` are never deleted by the toggle. */
   const toggleCollection = `dexnav_toggle_${areaId.replace(/-/g, "_")}`;
   const [enabled, setEnabled] = useState(false);
-  const [toggleRecordId, setToggleRecordId] = useState<string | null>(null);
   const [toggleLoading, setToggleLoading] = useState(true);
   const [toggleBusy, setToggleBusy] = useState(false);
   const [toggleError, setToggleError] = useState<string | null>(null);
   const pendingToggleKey = useRef<{ key: string; enabled: boolean } | null>(
     null,
   );
+  /* The switch itself is local state and flips instantly on tap; saving
+     it runs in the background and never blocks or undoes the flip. */
+  const toggleRecordIdRef = useRef<string | null>(null);
+  const toggleSaveChain = useRef<Promise<void>>(Promise.resolve());
+  const userToggledRef = useRef(false);
   const [entries, setEntries] = useState<DexEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -2048,7 +2063,6 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
   useEffect(() => {
     let cancelled = false;
     setEnabled(false);
-    setToggleRecordId(null);
     setToggleLoading(true);
     setToggleError(null);
     (async () => {
@@ -2073,15 +2087,17 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
           null,
         );
         if (latest) {
-          setToggleRecordId(latest.id);
-          setEnabled(latest.value.enabled === true);
+          if (!toggleRecordIdRef.current) {
+            toggleRecordIdRef.current = latest.id;
+          }
+          /* Never override a switch the user already tapped. */
+          if (!userToggledRef.current) {
+            setEnabled(latest.value.enabled === true);
+          }
         }
       } catch {
-        if (!cancelled) {
-          setToggleError(
-            "Hindi ma-load ang Dex Nav On/Off, kaya naka-OFF muna ito. I-tap ang switch para subukan ulit. / Dex Nav On/Off could not be loaded, so it is shown OFF. Tap the switch to try again.",
-          );
-        }
+        /* Saved On/Off could not be loaded: stay OFF locally; the
+           switch still works the moment it is tapped. */
       } finally {
         if (!cancelled) setToggleLoading(false);
       }
@@ -2091,51 +2107,57 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
     };
   }, [toggleCollection]);
 
-  /* Flip this area's switch and save it. The switch only changes after
-     the save succeeds, so a failed save never looks saved. Turning OFF
-     hides the Dex Nav without deleting any added Pokemon. */
-  async function toggleDexNav() {
-    if (toggleLoading || toggleBusy) return;
+  /* Flip this area's switch instantly from local state: tapping ON
+     shows the Day/Night/Special columns right away, with no waiting
+     on the server. The new On/Off value is then saved in the
+     background (queued, so rapid taps save in order); if that save
+     fails the switch stays as tapped and only a note says it was not
+     saved. Turning OFF hides the Dex Nav without deleting any added
+     Pokemon. */
+  function toggleDexNav() {
     const next = !enabled;
-    setToggleBusy(true);
+    userToggledRef.current = true;
+    setEnabled(next);
+    if (!next) setOpenFormId(null);
     setToggleError(null);
-    try {
-      let saved;
-      if (toggleRecordId) {
-        saved = await api("records.replace", {
-          collection: toggleCollection,
-          id: toggleRecordId,
-          value: { areaId, enabled: next },
-        });
-      } else {
-        if (
-          !pendingToggleKey.current ||
-          pendingToggleKey.current.enabled !== next
-        ) {
-          pendingToggleKey.current = {
-            key: `dexnav-toggle-${areaId}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
-            enabled: next,
-          };
+    setToggleBusy(true);
+    toggleSaveChain.current = toggleSaveChain.current.then(async () => {
+      try {
+        let saved;
+        if (toggleRecordIdRef.current) {
+          saved = await api("records.replace", {
+            collection: toggleCollection,
+            id: toggleRecordIdRef.current,
+            value: { areaId, enabled: next },
+          });
+        } else {
+          if (
+            !pendingToggleKey.current ||
+            pendingToggleKey.current.enabled !== next
+          ) {
+            pendingToggleKey.current = {
+              key: `dexnav-toggle-${areaId}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
+              enabled: next,
+            };
+          }
+          saved = await api("records.create", {
+            collection: toggleCollection,
+            value: { areaId, enabled: next },
+            idempotency_key: pendingToggleKey.current.key,
+          });
+          pendingToggleKey.current = null;
         }
-        saved = await api("records.create", {
-          collection: toggleCollection,
-          value: { areaId, enabled: next },
-          idempotency_key: pendingToggleKey.current.key,
-        });
-        pendingToggleKey.current = null;
+        toggleRecordIdRef.current = saved.id;
+      } catch {
+        setToggleError(
+          next
+            ? "Naka-ON na ang Dex Nav dito; hindi lang na-save ang switch, kaya baka naka-OFF ito pagbalik mo. / Dex Nav is ON here; only saving the switch failed, so it may be OFF when you return."
+            : "Naka-OFF na ang Dex Nav dito; hindi lang na-save ang switch, kaya baka naka-ON ito pagbalik mo. / Dex Nav is OFF here; only saving the switch failed, so it may be ON when you return.",
+        );
+      } finally {
+        setToggleBusy(false);
       }
-      setToggleRecordId(saved.id);
-      setEnabled(next);
-      if (!next) setOpenFormId(null);
-    } catch {
-      setToggleError(
-        next
-          ? "Hindi ma-ON ang Dex Nav, subukan ulit. / Could not turn Dex Nav ON, tap the switch to try again."
-          : "Hindi ma-OFF ang Dex Nav, subukan ulit. / Could not turn Dex Nav OFF, tap the switch to try again.",
-      );
-    } finally {
-      setToggleBusy(false);
-    }
+    });
   }
 
   async function addEntry(
@@ -2223,9 +2245,8 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
           role="switch"
           aria-checked={enabled}
           aria-label={`Dex Nav, ${areaName}`}
-          disabled={toggleLoading || toggleBusy}
-          onClick={() => void toggleDexNav()}
-          className={`flex min-h-[52px] items-center gap-2.5 rounded-full border px-3 py-1.5 shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] disabled:opacity-70 ${
+          onClick={toggleDexNav}
+          className={`flex min-h-[52px] items-center gap-2.5 rounded-full border px-3 py-1.5 shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
             enabled
               ? "border-[var(--primary)] bg-[var(--primary)]/10"
               : "border-[var(--line)] bg-[var(--paper)]/70"
@@ -2236,7 +2257,7 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
               enabled ? "text-[var(--primary)]" : "text-[var(--ink-soft)]"
             }`}
           >
-            {toggleLoading ? "…" : enabled ? "ON" : "OFF"}
+            {enabled ? "ON" : "OFF"}
           </span>
           <span
             aria-hidden="true"
@@ -2267,21 +2288,6 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
       )}
       {enabled && (
       <>
-      <p className="mt-2 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink-soft)]">
-        {areaName} encounters · Dex #0001–#1103
-      </p>
-      <p className="mt-1 text-sm text-[var(--ink-soft)]">
-        Three columns only: Day, Night, and Special Encounter. Pick a Pokemon
-        (#0001–#1103) and its form, set Level From–To (2–100) and Encounter
-        Rate (1%–99%), then tap Add — the Pokemon goes to the {areaName} list
-        below and the column clears for the next one.
-      </p>
-      <p className="mt-1 text-sm text-[var(--ink-soft)]">
-        Tatlong column lang: Day, Night, at Special Encounter. Pumili ng
-        Pokemon (#0001–#1103) at form, ilagay ang Level From–To (2–100) at
-        Encounter Rate (1%–99%), tapos i-tap ang Add — mapupunta ang Pokemon
-        sa {areaName} list sa baba at magki-clear agad ang column.
-      </p>
 
       <div className="mt-4 flex flex-col gap-3">
         {message && (
@@ -2628,7 +2634,13 @@ export default function App() {
               Cherrygrove City
             </h1>
             <div className="mt-4">
-              <PhotoSlot label="Cherrygrove City — header photo" tall />
+              <HeroPhoto
+                src="cherrygrove-city.webp"
+                alt="Cherrygrove City"
+                onZoom={() =>
+                  setZoom({ src: "cherrygrove-city.webp", alt: "Cherrygrove City" })
+                }
+              />
             </div>
             <p className="mt-5 max-w-3xl text-[17px] leading-relaxed">
               Cherrygrove City is the city of fragrant flowers, lying between
