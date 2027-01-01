@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f5efdd;
+  --paper-2: #ece1c6;
+  --surface: #fffaf0;
+  --ink: #1e2b23;
+  --ink-soft: #55645a;
+  --primary: #0f5f4d;
+  --primary-deep: #0a4437;
+  --accent: #cf4326;
+  --gold: #d9a441;
+  --line: #d8cba6;
+  --night: #26355e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.font-display {
+  font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
