@@ -65,13 +65,13 @@ import pokemonCenterUrl from "container:///mnt/data/src/assets/197bf8ba8830493f-
 import pokeMartUrl from "container:///mnt/data/src/assets/c47216777f653dce-image_458369e8fb31.webp";
 // @ts-ignore - supplied local asset
 import generalHospitalUrl from "container:///mnt/data/src/assets/bc36ad4382d07a05-image_6f81ffda4b03.webp";
-import trainerSchoolUrl from "../trainer-school.webp";
-import jimmyHouseUrl from "../jimmy-house.webp";
-import vincentHouseUrl from "../vincent-house.webp";
-import caseyHouseUrl from "../casey-house.webp";
-import lyraHouseUrl from "../lyra-house.webp";
-import marinaHouseUrl from "../marina-house.webp";
-import tohjoFallsUrl from "../tohjo-falls.webp";
+/* The repo-root photo files for the remaining Newbark places
+   (trainer-school, jimmy-house, vincent-house, casey-house, lyra-house,
+   marina-house, tohjo-falls) and all Cherrygrove photos are not supplied
+   in this container. The full-size originals that are here push the
+   artifact over the publish size limit, so those cards keep the
+   missing-photo fallback until the optimized repo files are sent. */
+
 
 /* ---------------------------------- data --------------------------------- */
 
@@ -263,7 +263,6 @@ const NEWBARK_PLACES: GuideCard[] = [
   },
   {
     name: "Pokemon Trainer School",
-    img: trainerSchoolUrl,
     en: "Young Trainers learn the basics of battles, types, and caring for Pokemon here.",
     tl: "Dito natututunan ng mga batang Trainer ang basics ng laban, types, at pag-aalaga ng Pokemon.",
   },
@@ -275,50 +274,72 @@ const NEWBARK_PLACES: GuideCard[] = [
   },
   {
     name: "Jimmy House",
-    img: jimmyHouseUrl,
     en: "Jimmy's home, not far from Player House in the heart of town.",
     tl: "Ang bahay ni Jimmy, malapit lang sa Player House sa gitna ng bayan.",
   },
   {
     name: "Vincent House",
-    img: vincentHouseUrl,
     en: "Vincent's home, where he plans his next battle strategy.",
     tl: "Ang bahay ni Vincent, kung saan niya pinaplano ang susunod niyang strategy sa laban.",
   },
   {
     name: "Casey House",
-    img: caseyHouseUrl,
     en: "Casey's home, full of energy — just like Casey and her Pokemon.",
     tl: "Ang bahay ni Casey, puno ng sigla — katulad ni Casey at ng Pokemon niya.",
   },
   {
     name: "Lyra House",
-    img: lyraHouseUrl,
     en: "Lyra's cozy home, where Azurill and Marill love to play.",
     tl: "Ang maaliwalas na bahay ni Lyra, kung saan gustong-gustong maglaro nina Azurill at Marill.",
   },
   {
     name: "Marina House",
-    img: marinaHouseUrl,
     en: "Marina's home, where the Top Coordinator practices for her next contest.",
     tl: "Ang bahay ni Marina, kung saan nag-eensayo ang Top Coordinator para sa susunod niyang contest.",
   },
   {
     name: "Tohjo Falls",
-    img: tohjoFallsUrl,
     en: "A roaring waterfall east of Newbark Town, on the way toward the Indigo Plateau.",
     tl: "Isang malakas na talon sa silangan ng Newbark Town, papunta sa Indigo Plateau.",
   },
 ];
 
-const CHERRYGROVE_PLACES = [
-  "Sakura Garden",
-  "Pokemon Center",
-  "Lookout Hill",
-  "Guide Gent's House",
-  "Berry Orchard",
-  "Poke Mart",
-  "Cherrygrove Airport",
+const CHERRYGROVE_PLACES: GuideCard[] = [
+  {
+    name: "Sakura Garden",
+    en: "A garden of cherry blossoms where petals drift over the paths in the fragrant breeze.",
+    tl: "Isang hardin ng cherry blossoms kung saan lumilipad ang mga talulot sa mabangong hangin.",
+  },
+  {
+    name: "Pokemon Center",
+    en: "Heal your Pokemon here for free and rest before heading to Route 30.",
+    tl: "Pagalingin dito nang libre ang Pokemon mo at magpahinga bago pumunta sa Route 30.",
+  },
+  {
+    name: "Lookout Hill",
+    en: "A hill by the sea with a wide view over Cherrygrove City and the water beyond.",
+    tl: "Isang burol sa tabi ng dagat na may malawak na tanawin ng Cherrygrove City at ng tubig sa malayo.",
+  },
+  {
+    name: "Guide Gent's House",
+    en: "Home of the kind Guide Gent, who shows new Trainers around the city.",
+    tl: "Bahay ng mabait na si Guide Gent, na naglilibot sa mga bagong Trainer sa lungsod.",
+  },
+  {
+    name: "Berry Orchard",
+    en: "Rows of Berry trees where Trainers can pick fresh Berries for the road.",
+    tl: "Mga hanay ng Berry trees kung saan makakapitas ang mga Trainer ng sariwang Berries para sa biyahe.",
+  },
+  {
+    name: "Poke Mart",
+    en: "Buy Poke Balls, Potions, and other supplies for the journey ahead.",
+    tl: "Bumili ng Poke Balls, Potions, at iba pang gamit para sa darating na paglalakbay.",
+  },
+  {
+    name: "Cherrygrove Airport",
+    en: "The city's airport terminal, where flights arrive and depart from Cherrygrove.",
+    tl: "Ang airport terminal ng lungsod, kung saan dumarating at umaalis ang mga flight mula Cherrygrove.",
+  },
 ];
 
 /* --------------------- Full Jhoto map pins & labels ---------------------- */
@@ -772,21 +793,6 @@ function PhotoSlot({ label, tall = false }: { label: string; tall?: boolean }) {
   );
 }
 
-function PlacesGrid({ places }: { places: string[] }) {
-  return (
-    <section aria-label="Places">
-      <h2 className="font-display text-2xl font-bold text-[var(--ink)]">Places</h2>
-      <ul className="mt-4 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-3">
-        {places.map((place) => (
-          <li key={place}>
-            <PhotoSlot label={place} />
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
 function GuideCardGrid({
   title,
   cards,
@@ -828,6 +834,10 @@ function GuideCardGrid({
                 <MapPin className="h-8 w-8 text-[var(--primary)]" aria-hidden="true" />
                 <p className="font-display text-lg font-bold text-[var(--primary-deep)] [overflow-wrap:anywhere]">
                   {card.name}
+                </p>
+                <p className="flex items-center gap-1 text-xs text-[var(--ink-soft)]">
+                  <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+                  Photo to be re-uploaded
                 </p>
               </div>
             )}
@@ -2585,6 +2595,13 @@ export default function App() {
               silangan ang Tohjo Falls.
             </p>
             <div className="mt-8">
+              <DexNav
+                key="newbark-town"
+                areaId="newbark-town"
+                areaName="Newbark Town"
+              />
+            </div>
+            <div className="mt-10">
               <GuideCardGrid
                 title="Trainers of Newbark Town"
                 cards={NEWBARK_TRAINERS}
@@ -2602,13 +2619,6 @@ export default function App() {
                 }
               />
             </div>
-            <div className="mt-10">
-              <DexNav
-                key="newbark-town"
-                areaId="newbark-town"
-                areaName="Newbark Town"
-              />
-            </div>
           </article>
         )}
 
@@ -2620,17 +2630,32 @@ export default function App() {
             <div className="mt-4">
               <PhotoSlot label="Cherrygrove City — header photo" tall />
             </div>
-            <p className="mt-5 max-w-3xl text-[17px] leading-relaxed text-[var(--ink-soft)]">
-              Description coming soon.
+            <p className="mt-5 max-w-3xl text-[17px] leading-relaxed">
+              Cherrygrove City is the city of fragrant flowers, lying between
+              Route 29 and Route 30. Travelers stop here for its airport,
+              stroll through Sakura Garden, and climb Lookout Hill by the sea
+              for the view.
+            </p>
+            <p className="mt-2 max-w-3xl text-[17px] leading-relaxed text-[var(--ink-soft)]">
+              Ang Cherrygrove City ay ang lungsod ng mababangong bulaklak,
+              nasa pagitan ng Route 29 at Route 30. Humihinto dito ang mga
+              manlalakbay para sa airport nito, namamasyal sa Sakura Garden,
+              at umaakyat sa Lookout Hill sa tabi ng dagat para sa tanawin.
             </p>
             <div className="mt-8">
-              <PlacesGrid places={CHERRYGROVE_PLACES} />
-            </div>
-            <div className="mt-10">
               <DexNav
                 key="cherrygrove-city"
                 areaId="cherrygrove-city"
                 areaName="Cherrygrove City"
+              />
+            </div>
+            <div className="mt-10">
+              <GuideCardGrid
+                title="Places"
+                cards={CHERRYGROVE_PLACES}
+                onZoom={(card) =>
+                  card.img && setZoom({ src: card.img, alt: card.name })
+                }
               />
             </div>
           </article>
