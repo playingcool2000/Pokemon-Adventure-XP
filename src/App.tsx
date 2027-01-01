@@ -65,7 +65,13 @@ import pokemonCenterUrl from "container:///mnt/data/src/assets/197bf8ba8830493f-
 import pokeMartUrl from "container:///mnt/data/src/assets/c47216777f653dce-image_458369e8fb31.webp";
 // @ts-ignore - supplied local asset
 import generalHospitalUrl from "container:///mnt/data/src/assets/bc36ad4382d07a05-image_6f81ffda4b03.webp";
-
+import trainerSchoolUrl from "../trainer-school.webp";
+import jimmyHouseUrl from "../jimmy-house.webp";
+import vincentHouseUrl from "../vincent-house.webp";
+import caseyHouseUrl from "../casey-house.webp";
+import lyraHouseUrl from "../lyra-house.webp";
+import marinaHouseUrl from "../marina-house.webp";
+import tohjoFallsUrl from "../tohjo-falls.webp";
 
 /* ---------------------------------- data --------------------------------- */
 
@@ -257,6 +263,7 @@ const NEWBARK_PLACES: GuideCard[] = [
   },
   {
     name: "Pokemon Trainer School",
+    img: trainerSchoolUrl,
     en: "Young Trainers learn the basics of battles, types, and caring for Pokemon here.",
     tl: "Dito natututunan ng mga batang Trainer ang basics ng laban, types, at pag-aalaga ng Pokemon.",
   },
@@ -268,31 +275,37 @@ const NEWBARK_PLACES: GuideCard[] = [
   },
   {
     name: "Jimmy House",
+    img: jimmyHouseUrl,
     en: "Jimmy's home, not far from Player House in the heart of town.",
     tl: "Ang bahay ni Jimmy, malapit lang sa Player House sa gitna ng bayan.",
   },
   {
     name: "Vincent House",
+    img: vincentHouseUrl,
     en: "Vincent's home, where he plans his next battle strategy.",
     tl: "Ang bahay ni Vincent, kung saan niya pinaplano ang susunod niyang strategy sa laban.",
   },
   {
     name: "Casey House",
+    img: caseyHouseUrl,
     en: "Casey's home, full of energy — just like Casey and her Pokemon.",
     tl: "Ang bahay ni Casey, puno ng sigla — katulad ni Casey at ng Pokemon niya.",
   },
   {
     name: "Lyra House",
+    img: lyraHouseUrl,
     en: "Lyra's cozy home, where Azurill and Marill love to play.",
     tl: "Ang maaliwalas na bahay ni Lyra, kung saan gustong-gustong maglaro nina Azurill at Marill.",
   },
   {
     name: "Marina House",
+    img: marinaHouseUrl,
     en: "Marina's home, where the Top Coordinator practices for her next contest.",
     tl: "Ang bahay ni Marina, kung saan nag-eensayo ang Top Coordinator para sa susunod niyang contest.",
   },
   {
     name: "Tohjo Falls",
+    img: tohjoFallsUrl,
     en: "A roaring waterfall east of Newbark Town, on the way toward the Indigo Plateau.",
     tl: "Isang malakas na talon sa silangan ng Newbark Town, papunta sa Indigo Plateau.",
   },
