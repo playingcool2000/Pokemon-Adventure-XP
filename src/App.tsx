@@ -205,11 +205,13 @@ const NEWBARK_TRAINERS: GuideCard[] = [
   },
   {
     name: "Vincent",
+    img: "vincent.webp",
     en: "Jimmy's friendly rival — calm, clever, and always thinking one move ahead.",
     tl: "Ang palakaibigang karibal ni Jimmy — kalmado, matalino, at laging nauuna ng isang hakbang mag-isip.",
   },
   {
     name: "Casey",
+    img: "casey.webp",
     en: "A cheerful Trainer with her Elekid and Chikorita, full of spirit and team pride.",
     tl: "Isang masayahing Trainer kasama ang Elekid at Chikorita niya, puno ng sigla at pagmamalaki sa team.",
   },
@@ -236,23 +238,25 @@ const NEWBARK_TRAINERS: GuideCard[] = [
 const NEWBARK_PLACES: GuideCard[] = [
   {
     name: "Player House",
+    img: "player-house.webp",
     en: "Player's home in Newbark Town, where every great Jhoto journey begins.",
     tl: "Ang bahay ni Player sa Newbark Town, kung saan nagsisimula ang bawat dakilang paglalakbay sa Jhoto.",
   },
   {
     name: "Prof. Elm Laboratory",
+    img: "prof-elm-lab.webp",
     en: "Prof. Elm's lab, where new Trainers receive their first Pokemon and Pokedex.",
     tl: "Ang laboratoryo ni Prof. Elm, kung saan natatanggap ng mga bagong Trainer ang una nilang Pokemon at Pokedex.",
   },
   {
     name: "Pokemon Center",
-    noImage: true,
+    img: "pokemon-center.webp",
     en: "Heal your Pokemon here for free and rest before heading back out on the road.",
     tl: "Pagalingin dito nang libre ang Pokemon mo at magpahinga bago muling bumiyahe.",
   },
   {
     name: "Poke Mart",
-    img: cherryPokeMartUrl,
+    img: "pokemart.webp",
     en: "Buy Poke Balls, Potions, and other supplies for the journey ahead.",
     tl: "Bumili ng Poke Balls, Potions, at iba pang gamit para sa darating na paglalakbay.",
   },
@@ -264,6 +268,7 @@ const NEWBARK_PLACES: GuideCard[] = [
   },
   {
     name: "General Hospital",
+    img: "general-hospital.webp",
     en: "The town hospital that looks after the people of Newbark Town.",
     tl: "Ang ospital ng bayan na nag-aalaga sa mga tao ng Newbark Town.",
   },
@@ -308,31 +313,31 @@ const NEWBARK_PLACES: GuideCard[] = [
 const CHERRYGROVE_PLACES: GuideCard[] = [
   {
     name: "Sakura Garden",
-    noImage: true,
+    img: "sakura-garden.webp",
     en: "A garden of cherry blossoms where petals drift over the paths in the fragrant breeze.",
     tl: "Isang hardin ng cherry blossoms kung saan lumilipad ang mga talulot sa mabangong hangin.",
   },
   {
     name: "Pokemon Center",
-    noImage: true,
+    img: "cherrygrove-pokemon-center.webp",
     en: "Heal your Pokemon here for free and rest before heading to Route 30.",
     tl: "Pagalingin dito nang libre ang Pokemon mo at magpahinga bago pumunta sa Route 30.",
   },
   {
     name: "Lookout Hill",
-    noImage: true,
+    img: "lookout-hill.webp",
     en: "A hill by the sea with a wide view over Cherrygrove City and the water beyond.",
     tl: "Isang burol sa tabi ng dagat na may malawak na tanawin ng Cherrygrove City at ng tubig sa malayo.",
   },
   {
     name: "Guide Gent's House",
-    noImage: true,
+    img: "guide-gent-house.webp",
     en: "Home of the kind Guide Gent, who shows new Trainers around the city.",
     tl: "Bahay ng mabait na si Guide Gent, na naglilibot sa mga bagong Trainer sa lungsod.",
   },
   {
     name: "Berry Orchard",
-    noImage: true,
+    img: "berry-orchard.webp",
     en: "Rows of Berry trees where Trainers can pick fresh Berries for the road.",
     tl: "Mga hanay ng Berry trees kung saan makakapitas ang mga Trainer ng sariwang Berries para sa biyahe.",
   },
@@ -344,7 +349,7 @@ const CHERRYGROVE_PLACES: GuideCard[] = [
   },
   {
     name: "Cherrygrove Airport",
-    noImage: true,
+    img: "cherrygrove-airport.webp",
     en: "The city's airport terminal, where flights arrive and depart from Cherrygrove.",
     tl: "Ang airport terminal ng lungsod, kung saan dumarating at umaalis ang mga flight mula Cherrygrove.",
   },
