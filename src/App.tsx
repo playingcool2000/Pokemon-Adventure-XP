@@ -229,13 +229,13 @@ const NEWBARK_TRAINERS: GuideCard[] = [
     name: "Vincent",
     img: "vincent.webp",
     en: "Jimmy's friendly rival — calm, clever, and always thinking one move ahead.",
-    tl: "Ang palakaibigang karibal ni Jimmy — kalmado, matalino, at laging nauuna ng isang hakbang mag-isip.",
+    tl: "Jimmy's friendly rival, calm, smart, and always one step ahead in thinking.",
   },
   {
     name: "Casey",
     img: "casey.webp",
     en: "A cheerful Trainer with her Elekid and Chikorita, full of spirit and team pride.",
-    tl: "Isang masayahing Trainer kasama ang Elekid at Chikorita niya, puno ng sigla at pagmamalaki sa team.",
+    tl: "A cheerful Trainer with her Elekid and Chikorita, full of energy and pride in her team.",
   },
   {
     name: "Lyra",
@@ -253,7 +253,7 @@ const NEWBARK_TRAINERS: GuideCard[] = [
     name: "Prof. Elm (Inside the Lab)",
     img: profElmUrl,
     en: "Prof. Elm inside his laboratory, studying Pokemon eggs and helping new Trainers get started.",
-    tl: "Si Prof. Elm sa loob ng laboratoryo niya, nag-aaral ng Pokemon eggs at tumutulong sa mga bagong Trainer na magsimula.",
+    tl: "Prof. Elm inside his laboratory, studying Pokemon eggs and helping new Trainers get started.",
   },
 ];
 
@@ -262,67 +262,67 @@ const NEWBARK_PLACES: GuideCard[] = [
     name: "Player House",
     img: "player-house.webp",
     en: "Player's home in Newbark Town, where every great Jhoto journey begins.",
-    tl: "Ang bahay ni Player sa Newbark Town, kung saan nagsisimula ang bawat dakilang paglalakbay sa Jhoto.",
+    tl: "The Player's house in Newbark Town, where every great journey in Jhoto begins.",
   },
   {
     name: "Prof. Elm Laboratory",
     img: "prof-elm-lab.webp",
     en: "Prof. Elm's lab, where new Trainers receive their first Pokemon and Pokedex.",
-    tl: "Ang laboratoryo ni Prof. Elm, kung saan natatanggap ng mga bagong Trainer ang una nilang Pokemon at Pokedex.",
+    tl: "Prof. Elm's laboratory, where new Trainers receive their first Pokemon and Pokedex.",
   },
   {
     name: "Pokemon Center",
     img: "pokemon-center.webp",
     en: "Heal your Pokemon here for free and rest before heading back out on the road.",
-    tl: "Pagalingin dito nang libre ang Pokemon mo at magpahinga bago muling bumiyahe.",
+    tl: "Heal your Pokemon here for free and rest before traveling again.",
   },
   {
     name: "Poke Mart",
     img: "pokemart.webp",
     en: "Buy Poke Balls, Potions, and other supplies for the journey ahead.",
-    tl: "Bumili ng Poke Balls, Potions, at iba pang gamit para sa darating na paglalakbay.",
+    tl: "Buy Poke Balls, Potions, and other items for the journey ahead.",
   },
   {
     name: "Pokemon Trainer School",
     img: "trainer-school.webp",
     en: "Young Trainers learn the basics of battles, types, and caring for Pokemon here.",
-    tl: "Dito natututunan ng mga batang Trainer ang basics ng laban, types, at pag-aalaga ng Pokemon.",
+    tl: "Young Trainers learn the basics of battling, types, and caring for Pokemon here.",
   },
   {
     name: "General Hospital",
     img: "general-hospital.webp",
     en: "The town hospital that looks after the people of Newbark Town.",
-    tl: "Ang ospital ng bayan na nag-aalaga sa mga tao ng Newbark Town.",
+    tl: "The town hospital that takes care of the people of Newbark Town.",
   },
   {
     name: "Jimmy House",
     img: "jimmy-house.webp",
     en: "Jimmy's home, not far from Player House in the heart of town.",
-    tl: "Ang bahay ni Jimmy, malapit lang sa Player House sa gitna ng bayan.",
+    tl: "Jimmy's house, close to the Player House in the middle of town.",
   },
   {
     name: "Vincent House",
     img: "vincent-house.webp",
     en: "Vincent's home, where he plans his next battle strategy.",
-    tl: "Ang bahay ni Vincent, kung saan niya pinaplano ang susunod niyang strategy sa laban.",
+    tl: "Vincent's house, where he plans his next battle strategy.",
   },
   {
     name: "Casey House",
     img: "casey-house.webp",
     en: "Casey's home, full of energy — just like Casey and her Pokemon.",
-    tl: "Ang bahay ni Casey, puno ng sigla — katulad ni Casey at ng Pokemon niya.",
+    tl: "Casey's house, full of energy, just like Casey and her Pokemon.",
   },
   {
     name: "Lyra House",
     img: "lyra-house.webp",
     en: "Lyra's cozy home, where Azurill and Marill love to play.",
-    tl: "Ang maaliwalas na bahay ni Lyra, kung saan gustong-gustong maglaro nina Azurill at Marill.",
+    tl: "Lyra's bright and cozy house, where Azurill and Marill love to play.",
   },
   {
     name: "Marina House",
     img: "marina-house.webp",
     en: "Marina's home, where the Top Coordinator practices for her next contest.",
-    tl: "Ang bahay ni Marina, kung saan nag-eensayo ang Top Coordinator para sa susunod niyang contest.",
+    tl: "Marina's house, where the Top Coordinator practices for her next contest.",
   },
   {
     name: "Tohjo Falls",
@@ -337,73 +337,73 @@ const CHERRYGROVE_PLACES: GuideCard[] = [
     name: "Sakura Garden",
     img: "sakura-garden.webp",
     en: "A garden of cherry blossoms where petals drift over the paths in the fragrant breeze.",
-    tl: "Isang hardin ng cherry blossoms kung saan lumilipad ang mga talulot sa mabangong hangin.",
+    tl: "A cherry blossom garden where petals float in the fragrant breeze.",
   },
   {
     name: "Pokemon Center",
     img: "cherrygrove-pokemon-center.webp",
     en: "Heal your Pokemon here for free and rest before heading to Route 30.",
-    tl: "Pagalingin dito nang libre ang Pokemon mo at magpahinga bago pumunta sa Route 30.",
+    tl: "Heal your Pokemon here for free and rest before heading to Route 30.",
   },
   {
     name: "Lookout Hill",
     img: "lookout-hill.webp",
     en: "A hill by the sea with a wide view over Cherrygrove City and the water beyond.",
-    tl: "Isang burol sa tabi ng dagat na may malawak na tanawin ng Cherrygrove City at ng tubig sa malayo.",
+    tl: "A seaside hill with a wide view of Cherrygrove City and the water in the distance.",
   },
   {
     name: "Guide Gent's House",
     img: "guide-gent-house.webp",
     en: "Home of the kind Guide Gent, who shows new Trainers around the city.",
-    tl: "Bahay ng mabait na si Guide Gent, na naglilibot sa mga bagong Trainer sa lungsod.",
+    tl: "Home of the kind Guide Gent, who shows new Trainers around the city.",
   },
   {
     name: "Berry Orchard",
     img: "berry-orchard.webp",
     en: "Rows of Berry trees where Trainers can pick fresh Berries for the road.",
-    tl: "Mga hanay ng Berry trees kung saan makakapitas ang mga Trainer ng sariwang Berries para sa biyahe.",
+    tl: "Rows of Berry trees where Trainers can pick fresh Berries for the trip.",
   },
   {
     name: "Poke Mart",
     img: cherryPokeMartUrl,
     en: "Buy Poke Balls, Potions, and other supplies for the journey ahead.",
-    tl: "Bumili ng Poke Balls, Potions, at iba pang gamit para sa darating na paglalakbay.",
+    tl: "Buy Poke Balls, Potions, and other items for the journey ahead.",
   },
   {
     name: "Cherrygrove Airport",
     img: "cherrygrove-airport.webp",
     en: "The city's airport terminal, where flights arrive and depart from Cherrygrove.",
-    tl: "Ang airport terminal ng lungsod, kung saan dumarating at umaalis ang mga flight mula Cherrygrove.",
+    tl: "The city's airport terminal, where flights arrive and depart from Cherrygrove.",
   },
   {
     name: "Control Tower",
     img: controlTowerUrl,
     en: "The airport control tower, where controllers guide planes safely in and out of Cherrygrove.",
-    tl: "Ang control tower ng airport, kung saan ginagabayan ng mga controller ang mga eroplano papasok at palabas ng Cherrygrove nang ligtas.",
+    tl: "The airport control tower, where controllers guide planes safely in and out of Cherrygrove.",
   },
   {
     name: "Airport Terminal",
     img: airportTerminalUrl,
     en: "The main terminal building where passengers check in, wait, and board their flights.",
-    tl: "Ang pangunahing terminal building kung saan nagche-check in, naghihintay, at sumasakay ang mga pasahero sa flight nila.",
+    tl: "The main terminal building where passengers check in, wait, and board their flights.",
   },
   {
     name: "Hangar",
     img: hangarUrl,
     en: "A large hangar where airplanes are parked, checked, and repaired between flights.",
-    tl: "Isang malaking hangar kung saan ipinaparada, sinusuri, at kinukumpuni ang mga eroplano sa pagitan ng mga flight.",
+    tl: "A large hangar where planes are parked, checked, and repaired between flights.",
   },
   {
     name: "Runway",
     img: runwayUrl,
     en: "The long runway where planes take off toward the sky and land back in Cherrygrove.",
-    tl: "Ang mahabang runway kung saan lumilipad ang mga eroplano papuntang kalangitan at lumalapag pabalik sa Cherrygrove.",
+    tl: "The long runway where planes take off into the sky and land back in Cherrygrove.",
   },
   {
     name: "Route 29 Gate",
     img: route29GateUrl,
     en: "The gate at the south of Cherrygrove City, where the road continues to Route 29 and Newbark Town.",
-    tl: "Ang gate sa timog ng Cherrygrove City, kung saan nagpapatuloy ang daan papuntang Route 29 at Newbark Town.",
+    tl: "The gate south of Cherrygrove City, where the road continues to Route 29 and Newbark Town.",
   },
 ];
 
@@ -2223,10 +2223,6 @@ function EditorFields({
                     <PokemonPicker dex={draft.partyDexes[i] ?? 0} includeEgg label={`Party Slot ${i + 1}, ${contextLabel}`} onSelect={(dex) => { const partyDexes=[...draft.partyDexes]; partyDexes[i]=dex; onChange({ ...draft, partyDexes, triggerDex: partyDexes[0] ?? 0 }); }} />
                   </div>
                 ))}
-                <div className="mt-2">
-                  <span className={fieldLabel}>Special Condition</span>
-                  <input type="text" value={draft.specialCondition} onChange={(e) => onChange({ ...draft, specialCondition: e.target.value })} placeholder="First slot Regirock, 2nd slot Regice, last slot Registeel" aria-label={`Special Condition, ${contextLabel}`} autoComplete="off" className="h-11 w-full min-w-0 rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-base font-semibold text-[var(--ink)] placeholder:font-normal placeholder:text-[var(--ink-soft)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-                </div>
               </div>
             )}
             {draft.method === "Specific Date/Time" && (
@@ -2383,19 +2379,7 @@ function EditorFields({
           </div>
         )}
       </div>
-      {!showMethod && (
-        <div className="min-w-0"><span className={fieldLabel}>Condition</span><div className="flex min-h-[48px] w-full items-center rounded-xl border border-[var(--primary)] bg-[var(--primary)]/10 px-3 py-2 text-sm font-extrabold leading-snug text-[var(--primary-deep)]">Appears only on grass/cave tiles, not in houses or buildings</div></div>
-      )}
-      {showMethod && METHOD_CONDITIONS[draft.method] && (
-        <div className="min-w-0"><span className={fieldLabel}>Condition</span><div className="flex min-h-[48px] w-full items-center rounded-xl border border-[var(--primary)] bg-[var(--primary)]/10 px-3 py-2 text-sm font-extrabold leading-snug text-[var(--primary-deep)]">{METHOD_CONDITIONS[draft.method]}</div></div>
-      )}
-      {showMethod && isWaterMethod(draft.method) && (
-        <div className="min-w-0">
-          <span className={fieldLabel}>Encounter Type</span>
-          <div className="flex min-h-[48px] w-full items-center rounded-xl border border-[var(--primary)] bg-[var(--primary)]/10 px-3 py-2 text-sm font-extrabold text-[var(--primary-deep)]">Water Encounter</div>
-        </div>
-      )}
-      {showMethod && !isWaterMethod(draft.method) && (
+                        {showMethod && !isWaterMethod(draft.method) && (
         <div className="min-w-0">
           <span className={fieldLabel}>Static Encounter</span>
           <button
@@ -2431,11 +2415,10 @@ function EditorFields({
               />
             </span>
           </button>
-          {draft.staticEncounter && (
+          {(draft.staticEncounter || draft.method === "Pokemon on your party") && (
             <div className="mt-2 min-w-0">
               <span className={fieldLabel}>Special Condition</span>
               <input type="text" value={draft.specialCondition} onChange={(e) => onChange({ ...draft, specialCondition: e.target.value })} placeholder="Talk to trainer in Pokemon Center" aria-label={`Special Condition, ${contextLabel}`} autoComplete="off" className="h-11 w-full min-w-0 rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-base font-semibold text-[var(--ink)] placeholder:font-normal placeholder:text-[var(--ink-soft)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
-              <p className="mt-1 text-xs font-semibold text-[var(--ink-soft)]">Overworld, only once. No level range, no encounter rate.</p>
             </div>
           )}
         </div>
@@ -2746,17 +2729,7 @@ function AddedRow({
             {progression}
           </span>
         )}
-        {row.period !== "special" && (<span className="rounded-full bg-[var(--primary)]/15 px-2.5 py-1 text-xs font-bold leading-snug text-[var(--primary-deep)] [overflow-wrap:anywhere]">Appears only on grass/cave tiles, not in houses or buildings</span>)}
-        {row.period === "special" && row.method && METHOD_CONDITIONS[row.method] && (<span className="rounded-full bg-[var(--primary)]/15 px-2.5 py-1 text-xs font-bold leading-snug text-[var(--primary-deep)] [overflow-wrap:anywhere]">{METHOD_CONDITIONS[row.method]}</span>)}
-        {row.period === "special" && isWaterMethod(row.method) && (
-          <span className="rounded-full bg-[var(--primary)]/15 px-2.5 py-1 text-xs font-bold leading-snug text-[var(--primary-deep)]">Water Encounter</span>
-        )}
-        {row.period === "special" && row.staticEncounter && (
-          <span className="rounded-full bg-[var(--gold)]/25 px-2.5 py-1 text-xs font-bold leading-snug text-[var(--ink)] [overflow-wrap:anywhere]">
-            Static Encounter · Overworld · Only Once
-          </span>
-        )}
-        {(isStatic || row.method === "Pokemon on your party") && (
+                                        {(isStatic || row.method === "Pokemon on your party") && (
           <input type="text" value={condition} onChange={(e) => setCondition(e.target.value)} onBlur={() => { if (condition.trim() !== (row.specialCondition ?? "")) void commit({ specialCondition: condition.trim() }); }} onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} placeholder="Special Condition" aria-label={`Special Condition, ${name}`} autoComplete="off" className="h-9 min-w-[12rem] flex-1 rounded-md border border-[var(--line)] bg-white px-2 text-sm font-semibold text-[var(--ink)] placeholder:font-normal placeholder:text-[var(--ink-soft)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
         )}
         {activeNow && (
