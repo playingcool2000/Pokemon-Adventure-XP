@@ -1011,8 +1011,13 @@ function Lightbox({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [onClose]);
 
   return (
@@ -1020,7 +1025,7 @@ function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-label={`Photo viewer: ${alt}`}
-      className="fixed inset-0 z-50 overflow-y-auto bg-[var(--ink)]/95 pb-6 pt-[max(1rem,var(--safe-area-inset-top))]"
+      className="fixed inset-0 z-[100] overflow-hidden bg-black pb-6 pt-[max(1rem,var(--safe-area-inset-top))]"
     >
       <div className="mx-auto flex min-h-full w-full max-w-5xl flex-col items-center justify-center px-4">
         <div className="mb-3 flex w-full flex-wrap items-center justify-between gap-2">
@@ -1066,13 +1071,13 @@ function Lightbox({
             </button>
           </div>
         </div>
-        <div className="w-full overflow-auto rounded-xl">
+        <div className="max-h-[calc(100dvh-var(--safe-area-inset-top)-9rem)] w-full touch-pan-x touch-pan-y overflow-auto rounded-xl bg-black">
           <img
             src={src}
             alt={alt}
             onClick={() => setScale((s) => (s >= 3 ? 1 : clamp(s + 0.5)))}
-            style={{ transform: `scale(${scale})` }}
-            className="mx-auto max-h-[calc(100dvh-var(--safe-area-inset-top)-9rem)] w-auto max-w-full cursor-zoom-in object-contain transition-transform duration-200"
+            style={{ width: `${scale * 100}%` }}
+            className="mx-auto block h-auto max-w-none cursor-zoom-in object-contain"
           />
         </div>
         <p className="mt-3 text-center text-xs text-white/70">
