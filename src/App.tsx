@@ -64,7 +64,7 @@ import route29GateUrl from "./assets/736669f0503fe337-image_9932852e7ab2.webp";
 // @ts-ignore - supplied local asset
 import cherryPokeMartUrl from "./assets/a734ee0effb57add-image_91831d7034c6.webp";
 // @ts-ignore - supplied local asset
-import cherrygroveHeaderUrl from "./assets/cherrygrove-map-header.webp";
+import cherrygroveHeaderUrl from "./assets/f763f07278e8e448-image_235e04ae158b.webp";
 /* The remaining Newbark place photos and all Cherrygrove photos are
    plain filename strings in the img field below (e.g.
    "trainer-school.webp"), rendered directly as the img src. */
@@ -184,10 +184,9 @@ const INDEX: Area[] = [...AREAS, ...ROUTES];
 type GuideCard = {
   name: string;
   img?: string;
-  /* Title + EN/TL only: no image and no Zoom label. */
+  /* Title + description only. */
   noImage?: boolean;
   en: string;
-  tl: string;
 };
 
 const NEWBARK_TRAINERS: GuideCard[] = [
@@ -195,43 +194,36 @@ const NEWBARK_TRAINERS: GuideCard[] = [
     name: "Player",
     img: playerUrl,
     en: "Player is always joined by his partner Pikachu.",
-    tl: "Laging kasama ni Player ang partner nyang si Pikachu.",
   },
   {
     name: "Jimmy",
     img: jimmyUrl,
     en: "An energetic young Trainer from Newbark Town who never backs down from a battle.",
-    tl: "Isang masiglang batang Trainer mula Newbark Town na hindi umaatras sa laban.",
   },
   {
     name: "Vincent",
     img: "vincent.webp",
     en: "Jimmy's friendly rival — calm, clever, and always thinking one move ahead.",
-    tl: "Ang palakaibigang karibal ni Jimmy — kalmado, matalino, at laging nauuna ng isang hakbang mag-isip.",
   },
   {
     name: "Casey",
     img: "casey.webp",
     en: "A cheerful Trainer with her Elekid and Chikorita, full of spirit and team pride.",
-    tl: "Isang masayahing Trainer kasama ang Elekid at Chikorita niya, puno ng sigla at pagmamalaki sa team.",
   },
   {
     name: "Lyra",
     img: lyraUrl,
     en: "A kind Trainer who explores Jhoto with her Azurill and Marill by her side.",
-    tl: "Isang mabait na Trainer na naglalakbay sa Jhoto kasama ang Azurill at Marill niya.",
   },
   {
     name: "Marina",
     img: marinaUrl,
     en: "Top Coordinator Marina, a star performer from Newbark Town who shines on stage with her Pokemon.",
-    tl: "Si Top Coordinator Marina, isang sikat na performer mula Newbark Town na nagniningning sa entablado kasama ang Pokemon niya.",
   },
   {
     name: "Prof. Elm (Inside the Lab)",
     img: profElmUrl,
     en: "Prof. Elm inside his laboratory, studying Pokemon eggs and helping new Trainers get started.",
-    tl: "Si Prof. Elm sa loob ng laboratoryo niya, nag-aaral ng Pokemon eggs at tumutulong sa mga bagong Trainer na magsimula.",
   },
 ];
 
@@ -240,73 +232,61 @@ const NEWBARK_PLACES: GuideCard[] = [
     name: "Player House",
     img: "player-house.webp",
     en: "Player's home in Newbark Town, where every great Jhoto journey begins.",
-    tl: "Ang bahay ni Player sa Newbark Town, kung saan nagsisimula ang bawat dakilang paglalakbay sa Jhoto.",
   },
   {
     name: "Prof. Elm Laboratory",
     img: "prof-elm-lab.webp",
     en: "Prof. Elm's lab, where new Trainers receive their first Pokemon and Pokedex.",
-    tl: "Ang laboratoryo ni Prof. Elm, kung saan natatanggap ng mga bagong Trainer ang una nilang Pokemon at Pokedex.",
   },
   {
     name: "Pokemon Center",
     img: "pokemon-center.webp",
     en: "Heal your Pokemon here for free and rest before heading back out on the road.",
-    tl: "Pagalingin dito nang libre ang Pokemon mo at magpahinga bago muling bumiyahe.",
   },
   {
     name: "Poke Mart",
     img: "pokemart.webp",
     en: "Buy Poke Balls, Potions, and other supplies for the journey ahead.",
-    tl: "Bumili ng Poke Balls, Potions, at iba pang gamit para sa darating na paglalakbay.",
   },
   {
     name: "Pokemon Trainer School",
     img: "trainer-school.webp",
     en: "Young Trainers learn the basics of battles, types, and caring for Pokemon here.",
-    tl: "Dito natututunan ng mga batang Trainer ang basics ng laban, types, at pag-aalaga ng Pokemon.",
   },
   {
     name: "General Hospital",
     img: "general-hospital.webp",
     en: "The town hospital that looks after the people of Newbark Town.",
-    tl: "Ang ospital ng bayan na nag-aalaga sa mga tao ng Newbark Town.",
   },
   {
     name: "Jimmy House",
     img: "jimmy-house.webp",
     en: "Jimmy's home, not far from Player House in the heart of town.",
-    tl: "Ang bahay ni Jimmy, malapit lang sa Player House sa gitna ng bayan.",
   },
   {
     name: "Vincent House",
     img: "vincent-house.webp",
     en: "Vincent's home, where he plans his next battle strategy.",
-    tl: "Ang bahay ni Vincent, kung saan niya pinaplano ang susunod niyang strategy sa laban.",
   },
   {
     name: "Casey House",
     img: "casey-house.webp",
     en: "Casey's home, full of energy — just like Casey and her Pokemon.",
-    tl: "Ang bahay ni Casey, puno ng sigla — katulad ni Casey at ng Pokemon niya.",
   },
   {
     name: "Lyra House",
     img: "lyra-house.webp",
     en: "Lyra's cozy home, where Azurill and Marill love to play.",
-    tl: "Ang maaliwalas na bahay ni Lyra, kung saan gustong-gustong maglaro nina Azurill at Marill.",
   },
   {
     name: "Marina House",
     img: "marina-house.webp",
     en: "Marina's home, where the Top Coordinator practices for her next contest.",
-    tl: "Ang bahay ni Marina, kung saan nag-eensayo ang Top Coordinator para sa susunod niyang contest.",
   },
   {
     name: "Tohjo Falls",
     img: "tohjo-falls.webp",
     en: "A roaring waterfall east of Newbark Town, on the way toward the Indigo Plateau.",
-    tl: "Isang malakas na talon sa silangan ng Newbark Town, papunta sa Indigo Plateau.",
   },
 ];
 
@@ -315,74 +295,70 @@ const CHERRYGROVE_PLACES: GuideCard[] = [
     name: "Sakura Garden",
     img: "sakura-garden.webp",
     en: "A garden of cherry blossoms where petals drift over the paths in the fragrant breeze.",
-    tl: "Isang hardin ng cherry blossoms kung saan lumilipad ang mga talulot sa mabangong hangin.",
   },
   {
     name: "Pokemon Center",
     img: "cherrygrove-pokemon-center.webp",
     en: "Heal your Pokemon here for free and rest before heading to Route 30.",
-    tl: "Pagalingin dito nang libre ang Pokemon mo at magpahinga bago pumunta sa Route 30.",
   },
   {
     name: "Lookout Hill",
     img: "lookout-hill.webp",
     en: "A hill by the sea with a wide view over Cherrygrove City and the water beyond.",
-    tl: "Isang burol sa tabi ng dagat na may malawak na tanawin ng Cherrygrove City at ng tubig sa malayo.",
   },
   {
     name: "Guide Gent's House",
     img: "guide-gent-house.webp",
     en: "Home of the kind Guide Gent, who shows new Trainers around the city.",
-    tl: "Bahay ng mabait na si Guide Gent, na naglilibot sa mga bagong Trainer sa lungsod.",
   },
   {
     name: "Berry Orchard",
     img: "berry-orchard.webp",
     en: "Rows of Berry trees where Trainers can pick fresh Berries for the road.",
-    tl: "Mga hanay ng Berry trees kung saan makakapitas ang mga Trainer ng sariwang Berries para sa biyahe.",
   },
   {
     name: "Poke Mart",
     img: cherryPokeMartUrl,
     en: "Buy Poke Balls, Potions, and other supplies for the journey ahead.",
-    tl: "Bumili ng Poke Balls, Potions, at iba pang gamit para sa darating na paglalakbay.",
   },
   {
     name: "Cherrygrove Airport",
     img: "cherrygrove-airport.webp",
     en: "The city's airport terminal, where flights arrive and depart from Cherrygrove.",
-    tl: "Ang airport terminal ng lungsod, kung saan dumarating at umaalis ang mga flight mula Cherrygrove.",
   },
   {
     name: "Control Tower",
     img: controlTowerUrl,
     en: "The airport control tower, where controllers guide planes safely in and out of Cherrygrove.",
-    tl: "Ang control tower ng airport, kung saan ginagabayan ng mga controller ang mga eroplano papasok at palabas ng Cherrygrove nang ligtas.",
   },
   {
     name: "Airport Terminal",
     img: airportTerminalUrl,
     en: "The main terminal building where passengers check in, wait, and board their flights.",
-    tl: "Ang pangunahing terminal building kung saan nagche-check in, naghihintay, at sumasakay ang mga pasahero sa flight nila.",
   },
   {
     name: "Hangar",
     img: hangarUrl,
     en: "A large hangar where airplanes are parked, checked, and repaired between flights.",
-    tl: "Isang malaking hangar kung saan ipinaparada, sinusuri, at kinukumpuni ang mga eroplano sa pagitan ng mga flight.",
   },
   {
     name: "Runway",
     img: runwayUrl,
     en: "The long runway where planes take off toward the sky and land back in Cherrygrove.",
-    tl: "Ang mahabang runway kung saan lumilipad ang mga eroplano papuntang kalangitan at lumalapag pabalik sa Cherrygrove.",
   },
   {
     name: "Route 29 Gate",
     img: route29GateUrl,
     en: "The gate at the south of Cherrygrove City, where the road continues to Route 29 and Newbark Town.",
-    tl: "Ang gate sa timog ng Cherrygrove City, kung saan nagpapatuloy ang daan papuntang Route 29 at Newbark Town.",
   },
+];
+
+const ROUTE29_PLACES: GuideCard[] = [
+  { name: "Windmill Hill", img: route29WindmillHillUrl, en: "A grassy hill west of Route 29, topped by an old stone windmill." },
+  { name: "Windmill Turbines", img: route29TurbinesUrl, en: "Three wind turbines standing on the hill northeast of Route 29." },
+  { name: "Route 29 Gate (North)", img: route29GateNorthUrl, en: "The north gate of Route 29, where the road enters Cherrygrove City." },
+  { name: "Route 29 Gate (South)", img: route29GateSouthUrl, en: "The south gate of Route 29, where the road enters Newbark Town." },
+  { name: "Route 26", img: route29Route26Url, en: "The branch road east of Route 29, heading toward Tohjo Falls." },
 ];
 
 /* --------------------- Full Jhoto map pins & labels ---------------------- */
@@ -910,18 +886,7 @@ function GuideCardGrid({
               <h3 className="font-display text-lg font-bold leading-snug text-[var(--ink)] [overflow-wrap:anywhere]">
                 {card.name}
               </h3>
-              <p className="mt-2 flex gap-2 text-sm leading-relaxed text-[var(--ink)]">
-                <span className="mt-0.5 h-fit shrink-0 rounded bg-[var(--primary)] px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white">
-                  EN
-                </span>
-                <span>{card.en}</span>
-              </p>
-              <p className="mt-2 flex gap-2 text-sm leading-relaxed text-[var(--ink-soft)]">
-                <span className="mt-0.5 h-fit shrink-0 rounded bg-[var(--accent)] px-1.5 py-0.5 text-[10px] font-extrabold tracking-wide text-white">
-                  TL
-                </span>
-                <span>{card.tl}</span>
-              </p>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]">{card.en}</p>
             </div>
           </li>
         ))}
@@ -1715,7 +1680,7 @@ function PokemonPicker({
         >
           {shown.length === 0 && !eggVisible ? (
             <p className="px-3 py-2.5 text-sm text-[var(--ink-soft)]">
-              No Pokemon matches. / Walang tumugma.
+              No Pokemon matches.
             </p>
           ) : (
             <>
@@ -2412,6 +2377,31 @@ function EditorFields({
 
 /* One added Pokemon in the list below the editor columns:
    Pokemon | Level (editable From-To) | Encounter Rate (editable) | condition */
+function PokemonIcon({ dex, name, form }: { dex: number; name: string; form: string }) {
+  const base = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${dex}.png`;
+  const [src, setSrc] = useState(base);
+  useEffect(() => {
+    setSrc(base);
+    if (!form || form === "Normal" || dex > 1025) return;
+    const slugify = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const species = slugify(name); let slug = "";
+    if (form === "Alolan") slug = `${species}-alola`;
+    else if (form === "Galarian") slug = `${species}-galar`;
+    else if (form === "Hisuian") slug = `${species}-hisui`;
+    else if (form === "Paldean") slug = `${species}-paldea`;
+    else if (form === "Primal") slug = `${species}-primal`;
+    else if (form.startsWith("Mega ")) slug = `${species}-mega${form.endsWith(" X") ? "-x" : form.endsWith(" Y") ? "-y" : ""}`;
+    else if (form.startsWith("Gigantamax")) slug = `${species}-gmax`;
+    else { const rest = slugify(form.replace(name, "")); if (rest) slug = `${species}-${rest}`; }
+    if (!slug || slug === species) return;
+    let cancelled = false;
+    fetch(`https://pokeapi.co/api/v2/pokemon/${slug}`).then((r) => (r.ok ? r.json() : null)).then((d) => { if (!cancelled && d?.sprites?.front_default) setSrc(d.sprites.front_default); }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [dex, name, form, base]);
+  if (dex > 1025) return null;
+  return <img src={src} alt="" loading="lazy" className="h-10 w-10 shrink-0 object-contain [image-rendering:pixelated]" onError={(e) => { if (e.currentTarget.src !== base) e.currentTarget.src = base; else e.currentTarget.style.display = "none"; }} />;
+}
+
 function AddedRow({
   entry,
   deleting,
@@ -2514,8 +2504,8 @@ function AddedRow({
         isDateTime && !activeNow ? "bg-gray-100 opacity-60 grayscale" : ""
       }`}
     >
-      <span className="min-w-[6.5rem] flex-1 text-[15px] font-bold leading-snug text-[var(--ink)] [overflow-wrap:anywhere] sm:min-w-0">
-        {name}
+      <span className="flex min-w-[6.5rem] flex-1 items-center gap-2 text-[15px] font-bold leading-snug text-[var(--ink)] [overflow-wrap:anywhere] sm:min-w-0">
+        <PokemonIcon dex={row.dex} name={row.name} form={row.form} />{name}
       </span>
       <span className="flex items-center gap-1 text-sm font-semibold text-[var(--ink)]">
         Lv.
@@ -3053,7 +3043,7 @@ function DexNav({
             </div>
             {visible.length === 0 ? (
               <p className="mt-3 rounded-xl border border-dashed border-[var(--line)] px-3 py-4 text-sm text-[var(--ink-soft)]">
-                Wala pang Pokemon dito. / No Pokemon added yet.
+                No Pokemon added yet.
               </p>
             ) : (
               <ul className="mt-2 divide-y divide-[var(--line)] rounded-xl border border-[var(--line)] bg-[var(--paper)]/50">
@@ -3308,12 +3298,6 @@ export default function App() {
               north, Route 27 leads south to Dark City, and Tohjo Falls lies to
               the east.
             </p>
-            <p className="mt-2 max-w-3xl text-[17px] leading-relaxed text-[var(--ink-soft)]">
-              Ang Newbark Town ang bayang sinilangan nina Player, Jimmy,
-              Vincent, Casey, Lyra, at Top Coordinator Marina. Nasa hilaga ang
-              Route 29 Gate, papuntang Dark City sa timog ang Route 27, at nasa
-              silangan ang Tohjo Falls.
-            </p>
             <div className="mt-10">
               <GuideCardGrid
                 title="Trainers of Newbark Town"
@@ -3364,12 +3348,6 @@ export default function App() {
               stroll through Sakura Garden, and climb Lookout Hill by the sea
               for the view.
             </p>
-            <p className="mt-2 max-w-3xl text-[17px] leading-relaxed text-[var(--ink-soft)]">
-              Ang Cherrygrove City ay ang lungsod ng mababangong bulaklak,
-              nasa pagitan ng Route 29 at Route 30. Humihinto dito ang mga
-              manlalakbay para sa airport nito, namamasyal sa Sakura Garden,
-              at umaakyat sa Lookout Hill sa tabi ng dagat para sa tanawin.
-            </p>
             <div className="mt-10">
               <GuideCardGrid
                 title="Places"
@@ -3397,7 +3375,7 @@ export default function App() {
               Route 29
             </h1>
             <div className="mt-4">
-              <PhotoSlot label="Route 29 — header photo" tall />
+              <HeroPhoto src={route29HeaderUrl} alt="Route 29" onZoom={() => setZoom({ src: route29HeaderUrl, alt: "Route 29" })} />
             </div>
             <p className="mt-5 max-w-3xl text-[17px] leading-relaxed">
               Route 29 connects Newbark Town, through its south Route 29 Gate,
@@ -3405,7 +3383,8 @@ export default function App() {
               to the west, the Windmill Turbines stand to the northeast, and
               Route 26 branches east toward Tohjo Falls.
             </p>
-            <div className="mt-8">
+            <div className="mt-10"><GuideCardGrid title="Places" cards={ROUTE29_PLACES} onZoom={(card) => card.img && setZoom({ src: card.img, alt: card.name })} /></div>
+            <div className="mt-10">
               <DexNav
                 key="route-29"
                 areaId="route-29"
