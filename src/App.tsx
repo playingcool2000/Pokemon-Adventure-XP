@@ -1346,6 +1346,7 @@ type EditorDraft = {
   birthdayDay: string;
   staticEncounter: boolean;
   specialCondition: string;
+  specialConditionOn: boolean;
 };
 
 function clampInt(value: number, min: number, max: number): number {
@@ -1471,7 +1472,7 @@ function parseEntry(entry: DexEntry): DexRowValue {
     partyDexes: method === "Pokemon on your party" ? (Array.isArray(entry.value.partyDexes) && entry.value.partyDexes.length ? entry.value.partyDexes.slice(0,6) : triggerDex != null ? [triggerDex] : []) : undefined,
     partyNames: method === "Pokemon on your party" ? (Array.isArray(entry.value.partyDexes) && entry.value.partyDexes.length ? entry.value.partyDexes.slice(0,6).map((d:number)=>d===0?"Egg":pokemonByDex(d).label) : triggerName ? [triggerName] : []) : undefined,
     specialCondition:
-      entry.value.period === "special" && (entry.value.staticEncounter === true || method === "Pokemon on your party") && !isWaterMethod(method)
+      entry.value.period === "special" && (entry.value.staticEncounter === true || method === "Pokemon on your party" || method === "Listening Pokegear Radio" || method === "Specific Date/Time") && !isWaterMethod(method)
         ? (entry.value.specialCondition ?? "")
         : undefined,
   };
@@ -2415,10 +2416,27 @@ function EditorFields({
               />
             </span>
           </button>
-          {(draft.staticEncounter || draft.method === "Pokemon on your party") && (
+          {(draft.staticEncounter || ["Pokemon on your party", "Listening Pokegear Radio", "Specific Date/Time"].includes(draft.method)) && (
             <div className="mt-2 min-w-0">
-              <span className={fieldLabel}>Special Condition</span>
-              <input type="text" value={draft.specialCondition} onChange={(e) => onChange({ ...draft, specialCondition: e.target.value })} placeholder="Talk to trainer in Pokemon Center" aria-label={`Special Condition, ${contextLabel}`} autoComplete="off" className="h-11 w-full min-w-0 rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-base font-semibold text-[var(--ink)] placeholder:font-normal placeholder:text-[var(--ink-soft)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+              {!draft.staticEncounter && (
+                <>
+                  <span className={fieldLabel}>Special Condition</span>
+                  <button type="button" role="switch" aria-checked={draft.specialConditionOn} aria-label={`Special Condition on off, ${contextLabel}`}
+                    onClick={() => onChange({ ...draft, specialConditionOn: !draft.specialConditionOn })}
+                    className={`flex min-h-[48px] w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-sm font-extrabold shadow-sm ${draft.specialConditionOn ? "border-[var(--primary)] bg-[var(--primary)]/10 text-[var(--primary-deep)]" : "border-[var(--line)] bg-white text-[var(--ink)]"}`}>
+                    <span>{draft.specialConditionOn ? "Special Condition: On" : "Special Condition: Off"}</span>
+                    <span aria-hidden="true" className={`relative h-7 w-[52px] shrink-0 rounded-full shadow-inner ${draft.specialConditionOn ? "bg-[var(--primary)]" : "bg-gray-400"}`}>
+                      <span className="absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all" style={{ left: draft.specialConditionOn ? "calc(100% - 1.625rem)" : "0.125rem" }} />
+                    </span>
+                  </button>
+                </>
+              )}
+              {(draft.staticEncounter || draft.specialConditionOn) && (
+                <div className="mt-2">
+                  {draft.staticEncounter && <span className={fieldLabel}>Special Condition</span>}
+                  <input type="text" value={draft.specialCondition} onChange={(e) => onChange({ ...draft, specialCondition: e.target.value })} placeholder="Type special condition here" aria-label={`Special Condition, ${contextLabel}`} autoComplete="off" className="h-11 w-full min-w-0 rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-base font-semibold text-[var(--ink)] placeholder:font-normal placeholder:text-[var(--ink-soft)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+                </div>
+              )}
             </div>
           )}
         </div>
@@ -2729,7 +2747,7 @@ function AddedRow({
             {progression}
           </span>
         )}
-                                        {(isStatic || row.method === "Pokemon on your party") && (
+                                        {(isStatic || (row.specialCondition ?? "") !== "") && (
           <input type="text" value={condition} onChange={(e) => setCondition(e.target.value)} onBlur={() => { if (condition.trim() !== (row.specialCondition ?? "")) void commit({ specialCondition: condition.trim() }); }} onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} placeholder="Special Condition" aria-label={`Special Condition, ${name}`} autoComplete="off" className="h-9 min-w-[12rem] flex-1 rounded-md border border-[var(--line)] bg-white px-2 text-sm font-semibold text-[var(--ink)] placeholder:font-normal placeholder:text-[var(--ink-soft)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
         )}
         {activeNow && (
@@ -2774,6 +2792,7 @@ const EMPTY_DRAFT: EditorDraft = {
   birthdayDay: "1",
   staticEncounter: false,
   specialCondition: "",
+  specialConditionOn: false,
 };
 
 /* One of the only three Dex Nav editor columns. Clicking Add saves the
@@ -2830,13 +2849,13 @@ function EditorColumn({
         ? {
             method: draft.method,
             staticEncounter: isStatic,
-            ...(isStatic ? { specialCondition: draft.specialCondition.trim() } : {}),
+            ...((isStatic || (draft.specialConditionOn && ["Pokemon on your party", "Listening Pokegear Radio", "Specific Date/Time"].includes(draft.method))) ? { specialCondition: draft.specialCondition.trim() } : {}),
             ...(draft.method === "Pokemon on your party"
               ? {
                   triggerDex: draft.partyDexes[0] ?? 0,
                   partyDexes: draft.partyDexes.slice(0, draft.partyCount),
                   partyNames: draft.partyDexes.slice(0, draft.partyCount).map((d) => d === 0 ? "Egg" : pokemonByDex(d).label),
-                  specialCondition: draft.specialCondition.trim(),
+                  specialCondition: isStatic || draft.specialConditionOn ? draft.specialCondition.trim() : "",
                   triggerName:
                     draft.triggerDex === 0
                       ? "Egg"
