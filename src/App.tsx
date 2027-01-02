@@ -802,11 +802,14 @@ type DexRowValue = {
   /* "Pokemon on your party": which Pokemon (or Egg, dex 0) triggers it. */
   triggerDex?: number;
   triggerName?: string;
+  partyDexes?: number[];
+  partyNames?: string[];
   /* Player Birthday holiday: month 1-12, day 1-31. */
   birthdayMonth?: number;
   birthdayDay?: number;
   /* Special Encounter only: true = static in overworld, false = grass/water. */
   staticEncounter?: boolean;
+  specialCondition?: string;
 };
 
 type DexEntry = {
@@ -829,9 +832,12 @@ type DexEntry = {
     reqValue?: string;
     triggerDex?: number;
     triggerName?: string;
+    partyDexes?: number[];
+    partyNames?: string[];
     birthdayMonth?: number;
     birthdayDay?: number;
     staticEncounter?: boolean;
+    specialCondition?: string;
     /* Legacy fields from older saved rows, migrated on read. */
     level?: string;
     rate?: number;
@@ -1136,6 +1142,7 @@ const METHODS = [
   "Fishing - Old Rod",
   "Fishing - Good Rod",
   "Fishing - Super Rod",
+  "Surfing",
   "Using Honey",
   "Pokemon on your party",
   "Listening Pokegear Radio",
@@ -1213,6 +1220,16 @@ const LEGACY_DAY_TIMES: Record<string, string> = {
   Evening: DAY_TIMES[3],
   Night: DAY_TIMES[4],
 };
+
+const METHOD_CONDITIONS: Record<string, string> = {
+  "Using Honey": "Put Honey from your bag on a tree with a Pokemon encounter",
+  Headbutt: "Using the move Headbutt on a tree with a Pokemon encounter",
+  "Rock Smash": "Using the move Rock Smash on a breakable rock with a Pokemon encounter",
+};
+
+function isWaterMethod(method?: string): boolean {
+  return method === "Surfing" || (method?.startsWith("Fishing") ?? false);
+}
 
 function normalizeMethod(method?: string): string {
   /* Legacy progression methods move to the Progression requirement
@@ -1323,9 +1340,12 @@ type EditorDraft = {
   reqValue: string;
   /* Trigger Pokemon for "Pokemon on your party": dex number, 0 = Egg. */
   triggerDex: number;
+  partyCount: number;
+  partyDexes: number[];
   birthdayMonth: string;
   birthdayDay: string;
   staticEncounter: boolean;
+  specialCondition: string;
 };
 
 function clampInt(value: number, min: number, max: number): number {
@@ -1445,8 +1465,14 @@ function parseEntry(entry: DexEntry): DexRowValue {
     birthdayMonth: birthday?.month,
     birthdayDay: birthday?.day,
     staticEncounter:
-      entry.value.period === "special"
+      entry.value.period === "special" && !isWaterMethod(method)
         ? entry.value.staticEncounter === true
+        : undefined,
+    partyDexes: method === "Pokemon on your party" ? (Array.isArray(entry.value.partyDexes) && entry.value.partyDexes.length ? entry.value.partyDexes.slice(0,6) : triggerDex != null ? [triggerDex] : []) : undefined,
+    partyNames: method === "Pokemon on your party" ? (Array.isArray(entry.value.partyDexes) && entry.value.partyDexes.length ? entry.value.partyDexes.slice(0,6).map((d:number)=>d===0?"Egg":pokemonByDex(d).label) : triggerName ? [triggerName] : []) : undefined,
+    specialCondition:
+      entry.value.period === "special" && (entry.value.staticEncounter === true || method === "Pokemon on your party") && !isWaterMethod(method)
+        ? (entry.value.specialCondition ?? "")
         : undefined,
   };
 }
@@ -1475,9 +1501,7 @@ function conditionLabel(row: {
   if (row.period === "day") return "Day only";
   if (row.period === "night") return "Night only";
   if (row.method === "Pokemon on your party")
-    return row.triggerName
-      ? `Pokemon on your party: ${row.triggerName}`
-      : "Pokemon on your party";
+    return row.partyNames?.length ? `Pokemon on your party (${row.partyNames.length}): ${row.partyNames.join(", ")}` : "Pokemon on your party";
   if (row.method === "Specific Date/Time") {
     if (
       row.reqValue === "Player Birthday" &&
@@ -2051,7 +2075,7 @@ function EditorFields({
       </div>
       <div className="grid grid-cols-2 gap-2">
         <div className="min-w-0">
-          <span className={fieldLabel}>Level From</span>
+          <span className={fieldLabel}>{showMethod && draft.staticEncounter && !isWaterMethod(draft.method) ? "Level" : "Level From"}</span>
           <input
             type="number"
             inputMode="numeric"
@@ -2073,6 +2097,7 @@ function EditorFields({
             className="h-11 w-full min-w-0 rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-base font-semibold text-[var(--ink)] placeholder:font-normal placeholder:text-[var(--ink-soft)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
           />
         </div>
+        {!(showMethod && draft.staticEncounter && !isWaterMethod(draft.method)) && (
         <div className="min-w-0">
           <span className={fieldLabel}>Level To</span>
           <input
@@ -2096,8 +2121,10 @@ function EditorFields({
             className="h-11 w-full min-w-0 rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-base font-semibold text-[var(--ink)] placeholder:font-normal placeholder:text-[var(--ink-soft)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
           />
         </div>
+        )}
       </div>
       <div className={showMethod ? "grid grid-cols-1 gap-2" : ""}>
+        {!(showMethod && draft.staticEncounter && !isWaterMethod(draft.method)) && (
         <div className="min-w-0">
           <span className={fieldLabel}>Encounter Rate</span>
           <div className="relative">
@@ -2129,6 +2156,7 @@ function EditorFields({
             </span>
           </div>
         </div>
+        )}
         {showMethod && (
           <div className="relative min-w-0" ref={methodRef}>
             <span className={fieldLabel}>Requirement · {REQUIREMENTS.length}</span>
@@ -2185,15 +2213,20 @@ function EditorFields({
             )}
             {draft.method === "Pokemon on your party" && (
               <div className="mt-2">
-                <span className={fieldLabel}>Trigger Pokemon</span>
-                <PokemonPicker
-                  dex={draft.triggerDex}
-                  includeEgg
-                  label={`Trigger Pokemon, ${contextLabel}`}
-                  onSelect={(triggerDex) =>
-                    onChange({ ...draft, triggerDex })
-                  }
-                />
+                <span className={fieldLabel}>Pokemon Needed in Party</span>
+                <select value={draft.partyCount} aria-label={`Pokemon needed in party, ${contextLabel}`} onChange={(e) => onChange({ ...draft, partyCount: Number(e.target.value) })} className="h-11 w-full rounded-lg border border-[var(--line)] bg-white px-3 text-base font-semibold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+                  {[1,2,3,4,5,6].map((n) => <option key={n} value={n}>{n} Pokemon</option>)}
+                </select>
+                {Array.from({ length: draft.partyCount }, (_, i) => (
+                  <div key={i} className="mt-2">
+                    <span className={fieldLabel}>Party Slot {i + 1}</span>
+                    <PokemonPicker dex={draft.partyDexes[i] ?? 0} includeEgg label={`Party Slot ${i + 1}, ${contextLabel}`} onSelect={(dex) => { const partyDexes=[...draft.partyDexes]; partyDexes[i]=dex; onChange({ ...draft, partyDexes, triggerDex: partyDexes[0] ?? 0 }); }} />
+                  </div>
+                ))}
+                <div className="mt-2">
+                  <span className={fieldLabel}>Special Condition</span>
+                  <input type="text" value={draft.specialCondition} onChange={(e) => onChange({ ...draft, specialCondition: e.target.value })} placeholder="First slot Regirock, 2nd slot Regice, last slot Registeel" aria-label={`Special Condition, ${contextLabel}`} autoComplete="off" className="h-11 w-full min-w-0 rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-base font-semibold text-[var(--ink)] placeholder:font-normal placeholder:text-[var(--ink-soft)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+                </div>
               </div>
             )}
             {draft.method === "Specific Date/Time" && (
@@ -2350,7 +2383,19 @@ function EditorFields({
           </div>
         )}
       </div>
-      {showMethod && (
+      {!showMethod && (
+        <div className="min-w-0"><span className={fieldLabel}>Condition</span><div className="flex min-h-[48px] w-full items-center rounded-xl border border-[var(--primary)] bg-[var(--primary)]/10 px-3 py-2 text-sm font-extrabold leading-snug text-[var(--primary-deep)]">Appears only on grass/cave tiles, not in houses or buildings</div></div>
+      )}
+      {showMethod && METHOD_CONDITIONS[draft.method] && (
+        <div className="min-w-0"><span className={fieldLabel}>Condition</span><div className="flex min-h-[48px] w-full items-center rounded-xl border border-[var(--primary)] bg-[var(--primary)]/10 px-3 py-2 text-sm font-extrabold leading-snug text-[var(--primary-deep)]">{METHOD_CONDITIONS[draft.method]}</div></div>
+      )}
+      {showMethod && isWaterMethod(draft.method) && (
+        <div className="min-w-0">
+          <span className={fieldLabel}>Encounter Type</span>
+          <div className="flex min-h-[48px] w-full items-center rounded-xl border border-[var(--primary)] bg-[var(--primary)]/10 px-3 py-2 text-sm font-extrabold text-[var(--primary-deep)]">Water Encounter</div>
+        </div>
+      )}
+      {showMethod && !isWaterMethod(draft.method) && (
         <div className="min-w-0">
           <span className={fieldLabel}>Static Encounter</span>
           <button
@@ -2386,6 +2431,13 @@ function EditorFields({
               />
             </span>
           </button>
+          {draft.staticEncounter && (
+            <div className="mt-2 min-w-0">
+              <span className={fieldLabel}>Special Condition</span>
+              <input type="text" value={draft.specialCondition} onChange={(e) => onChange({ ...draft, specialCondition: e.target.value })} placeholder="Talk to trainer in Pokemon Center" aria-label={`Special Condition, ${contextLabel}`} autoComplete="off" className="h-11 w-full min-w-0 rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-base font-semibold text-[var(--ink)] placeholder:font-normal placeholder:text-[var(--ink-soft)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+              <p className="mt-1 text-xs font-semibold text-[var(--ink-soft)]">Overworld, only once. No level range, no encounter rate.</p>
+            </div>
+          )}
         </div>
       )}
       {/* Progression requirement: on every add form (Day / Night /
@@ -2534,6 +2586,8 @@ function AddedRow({
   const [levelTo, setLevelTo] = useState(String(row.levelTo));
   const [rate, setRate] = useState(String(row.encounterRate));
   const [showRange, setShowRange] = useState(row.levelFrom !== row.levelTo);
+  const [condition, setCondition] = useState(row.specialCondition ?? "");
+  const isStatic = row.period === "special" && row.staticEncounter === true;
 
   async function commit(patch: Partial<DexRowValue>) {
     const value: DexRowValue = { ...row, ...patch };
@@ -2542,10 +2596,13 @@ function AddedRow({
       delete value.reqKind;
       delete value.reqValue;
       delete value.staticEncounter;
+      delete value.specialCondition;
     }
     if (value.method !== "Pokemon on your party") {
       delete value.triggerDex;
       delete value.triggerName;
+      delete value.partyDexes;
+      delete value.partyNames;
     }
     if (
       !(
@@ -2626,7 +2683,7 @@ function AddedRow({
           aria-label={`Level From, ${name}`}
           className={numInput}
         />
-        {showRange ? (
+        {isStatic ? null : showRange ? (
           <>
             <span aria-hidden="true">-</span>
             <input
@@ -2655,6 +2712,7 @@ function AddedRow({
           </button>
         )}
       </span>
+      {!isStatic && (
       <span className="flex items-center gap-0.5 text-sm font-semibold text-[var(--ink)]">
         <input
           type="number"
@@ -2672,6 +2730,7 @@ function AddedRow({
         />
         %
       </span>
+      )}
       <span className="flex flex-wrap items-center gap-1.5">
         <span
           className={`rounded-full px-2.5 py-1 text-xs font-bold leading-snug [overflow-wrap:anywhere] ${
@@ -2687,10 +2746,18 @@ function AddedRow({
             {progression}
           </span>
         )}
+        {row.period !== "special" && (<span className="rounded-full bg-[var(--primary)]/15 px-2.5 py-1 text-xs font-bold leading-snug text-[var(--primary-deep)] [overflow-wrap:anywhere]">Appears only on grass/cave tiles, not in houses or buildings</span>)}
+        {row.period === "special" && row.method && METHOD_CONDITIONS[row.method] && (<span className="rounded-full bg-[var(--primary)]/15 px-2.5 py-1 text-xs font-bold leading-snug text-[var(--primary-deep)] [overflow-wrap:anywhere]">{METHOD_CONDITIONS[row.method]}</span>)}
+        {row.period === "special" && isWaterMethod(row.method) && (
+          <span className="rounded-full bg-[var(--primary)]/15 px-2.5 py-1 text-xs font-bold leading-snug text-[var(--primary-deep)]">Water Encounter</span>
+        )}
         {row.period === "special" && row.staticEncounter && (
           <span className="rounded-full bg-[var(--gold)]/25 px-2.5 py-1 text-xs font-bold leading-snug text-[var(--ink)] [overflow-wrap:anywhere]">
-            Static Encounter
+            Static Encounter · Overworld · Only Once
           </span>
+        )}
+        {(isStatic || row.method === "Pokemon on your party") && (
+          <input type="text" value={condition} onChange={(e) => setCondition(e.target.value)} onBlur={() => { if (condition.trim() !== (row.specialCondition ?? "")) void commit({ specialCondition: condition.trim() }); }} onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} placeholder="Special Condition" aria-label={`Special Condition, ${name}`} autoComplete="off" className="h-9 min-w-[12rem] flex-1 rounded-md border border-[var(--line)] bg-white px-2 text-sm font-semibold text-[var(--ink)] placeholder:font-normal placeholder:text-[var(--ink-soft)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
         )}
         {activeNow && (
           <span className="rounded-full bg-[var(--primary)] px-2.5 py-1 text-xs font-extrabold tracking-wide text-white">
@@ -2728,9 +2795,12 @@ const EMPTY_DRAFT: EditorDraft = {
   reqKind: "holiday",
   reqValue: HOLIDAYS[0],
   triggerDex: 0,
+  partyCount: 1,
+  partyDexes: [0,0,0,0,0,0],
   birthdayMonth: "1",
   birthdayDay: "1",
   staticEncounter: false,
+  specialCondition: "",
 };
 
 /* One of the only three Dex Nav editor columns. Clicking Add saves the
@@ -2755,11 +2825,12 @@ function EditorColumn({
     if (!draft.dex) return;
     const fromRaw = Number(draft.levelFrom);
     if (draft.levelFrom.trim() === "" || !Number.isFinite(fromRaw)) return;
+    const isStatic = meta.id === "special" && draft.staticEncounter && !isWaterMethod(draft.method);
     const rateRaw = Number(draft.rate);
-    if (draft.rate.trim() === "" || !Number.isFinite(rateRaw)) return;
+    if (!isStatic && (draft.rate.trim() === "" || !Number.isFinite(rateRaw))) return;
     let levelFrom = clampInt(fromRaw, 2, 100);
     let levelTo =
-      draft.levelTo.trim() === ""
+      isStatic || draft.levelTo.trim() === ""
         ? levelFrom
         : clampInt(Number(draft.levelTo) || levelFrom, 2, 100);
     if (levelTo < levelFrom) [levelFrom, levelTo] = [levelTo, levelFrom];
@@ -2778,21 +2849,25 @@ function EditorColumn({
       form: normalizeForm(draft.dex, draft.form),
       levelFrom,
       levelTo,
-      encounterRate: clampInt(rateRaw, 1, 99),
+      encounterRate: isStatic ? 100 : clampInt(rateRaw, 1, 99),
       reqBadges: clampInt(draft.reqBadges, 0, 8),
       reqChampion: draft.reqChampion,
       reqPostGame: draft.reqPostGame,
       ...(meta.id === "special"
         ? {
             method: draft.method,
-            staticEncounter: draft.staticEncounter,
+            staticEncounter: isStatic,
+            ...(isStatic ? { specialCondition: draft.specialCondition.trim() } : {}),
             ...(draft.method === "Pokemon on your party"
               ? {
-                  triggerDex: draft.triggerDex,
+                  triggerDex: draft.partyDexes[0] ?? 0,
+                  partyDexes: draft.partyDexes.slice(0, draft.partyCount),
+                  partyNames: draft.partyDexes.slice(0, draft.partyCount).map((d) => d === 0 ? "Egg" : pokemonByDex(d).label),
+                  specialCondition: draft.specialCondition.trim(),
                   triggerName:
                     draft.triggerDex === 0
                       ? "Egg"
-                      : pokemonByDex(draft.triggerDex).label,
+                      : pokemonByDex(draft.partyDexes[0] ?? 0).label,
                 }
               : {}),
             ...(draft.method === "Specific Date/Time"
