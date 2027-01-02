@@ -38,33 +38,33 @@ import {
   pokemonByDex,
 } from "./dexData";
 // @ts-ignore - supplied local asset
-import fulljhotoUrl from "container:///mnt/data/src/assets/2a596894abf80385-fulljhoto.webp";
+import fulljhotoUrl from "./assets/2a596894abf80385-fulljhoto.webp";
 // @ts-ignore - supplied local asset
-import newbarkMapUrl from "container:///mnt/data/src/assets/c7d5c8234f77dad9-photo3876000196820077497.jpeg";
+import newbarkMapUrl from "./assets/c7d5c8234f77dad9-photo3876000196820077497.jpeg";
 // @ts-ignore - supplied local asset
-import playerUrl from "container:///mnt/data/src/assets/d54c9832e7eb0e95-image_fe19f4c182d6.webp";
+import playerUrl from "./assets/d54c9832e7eb0e95-image_fe19f4c182d6.webp";
 // @ts-ignore - supplied local asset
-import jimmyUrl from "container:///mnt/data/src/assets/db9994bf9f085f64-image_80466b481469.webp";
+import jimmyUrl from "./assets/db9994bf9f085f64-image_80466b481469.webp";
 // @ts-ignore - supplied local asset
-import vincentUrl from "container:///mnt/data/src/assets/301f8cb9665c2449-image_b91ccfbedddc.webp";
+import lyraUrl from "./assets/8df8da6c22700c58-image_eac710eddf8f.webp";
 // @ts-ignore - supplied local asset
-import caseyUrl from "container:///mnt/data/src/assets/8faa6a1928a8f317-image_63e12bac8afb.webp";
+import marinaUrl from "./assets/8efce3a23c629e20-image_9c91c4ba7146.webp";
 // @ts-ignore - supplied local asset
-import lyraUrl from "container:///mnt/data/src/assets/8df8da6c22700c58-image_eac710eddf8f.webp";
+import profElmUrl from "./assets/fbe9a5ac330dc890-image_d7ea5b1e960f.webp";
 // @ts-ignore - supplied local asset
-import marinaUrl from "container:///mnt/data/src/assets/8efce3a23c629e20-image_9c91c4ba7146.webp";
+import controlTowerUrl from "./assets/0200b7fa2aae363f-image_137b4bd41fa5.webp";
 // @ts-ignore - supplied local asset
-import profElmUrl from "container:///mnt/data/src/assets/fbe9a5ac330dc890-image_d7ea5b1e960f.webp";
+import airportTerminalUrl from "./assets/1f6f13bab00e99d9-image_0d856b14dcf3.webp";
 // @ts-ignore - supplied local asset
-import playerHouseUrl from "container:///mnt/data/src/assets/3207ff9524fea958-image_76042dc37cf2.webp";
+import hangarUrl from "./assets/27285480f666ef75-image_3eadfc22cc40.webp";
 // @ts-ignore - supplied local asset
-import profElmLabUrl from "container:///mnt/data/src/assets/b7d6f7bee6c44d24-image_4f075d13b854.webp";
+import runwayUrl from "./assets/db51b92f4478bdfd-image_a4edf73c01ba.webp";
 // @ts-ignore - supplied local asset
-import pokemonCenterUrl from "container:///mnt/data/src/assets/197bf8ba8830493f-image_54ba8fbbbe50.webp";
+import route29GateUrl from "./assets/736669f0503fe337-image_9932852e7ab2.webp";
 // @ts-ignore - supplied local asset
-import pokeMartUrl from "container:///mnt/data/src/assets/c47216777f653dce-image_458369e8fb31.webp";
+import cherryPokeMartUrl from "./assets/a734ee0effb57add-image_91831d7034c6.webp";
 // @ts-ignore - supplied local asset
-import generalHospitalUrl from "container:///mnt/data/src/assets/bc36ad4382d07a05-image_6f81ffda4b03.webp";
+import cherrygroveHeaderUrl from "./assets/f763f07278e8e448-image_235e04ae158b.webp";
 /* The remaining Newbark place photos and all Cherrygrove photos are
    plain filename strings in the img field below (e.g.
    "trainer-school.webp"), rendered directly as the img src. */
@@ -184,6 +184,8 @@ const INDEX: Area[] = [...AREAS, ...ROUTES];
 type GuideCard = {
   name: string;
   img?: string;
+  /* Title + EN/TL only: no image and no Zoom label. */
+  noImage?: boolean;
   en: string;
   tl: string;
 };
@@ -203,13 +205,11 @@ const NEWBARK_TRAINERS: GuideCard[] = [
   },
   {
     name: "Vincent",
-    img: vincentUrl,
     en: "Jimmy's friendly rival — calm, clever, and always thinking one move ahead.",
     tl: "Ang palakaibigang karibal ni Jimmy — kalmado, matalino, at laging nauuna ng isang hakbang mag-isip.",
   },
   {
     name: "Casey",
-    img: caseyUrl,
     en: "A cheerful Trainer with her Elekid and Chikorita, full of spirit and team pride.",
     tl: "Isang masayahing Trainer kasama ang Elekid at Chikorita niya, puno ng sigla at pagmamalaki sa team.",
   },
@@ -236,25 +236,23 @@ const NEWBARK_TRAINERS: GuideCard[] = [
 const NEWBARK_PLACES: GuideCard[] = [
   {
     name: "Player House",
-    img: playerHouseUrl,
     en: "Player's home in Newbark Town, where every great Jhoto journey begins.",
     tl: "Ang bahay ni Player sa Newbark Town, kung saan nagsisimula ang bawat dakilang paglalakbay sa Jhoto.",
   },
   {
     name: "Prof. Elm Laboratory",
-    img: profElmLabUrl,
     en: "Prof. Elm's lab, where new Trainers receive their first Pokemon and Pokedex.",
     tl: "Ang laboratoryo ni Prof. Elm, kung saan natatanggap ng mga bagong Trainer ang una nilang Pokemon at Pokedex.",
   },
   {
     name: "Pokemon Center",
-    img: pokemonCenterUrl,
+    noImage: true,
     en: "Heal your Pokemon here for free and rest before heading back out on the road.",
     tl: "Pagalingin dito nang libre ang Pokemon mo at magpahinga bago muling bumiyahe.",
   },
   {
     name: "Poke Mart",
-    img: pokeMartUrl,
+    img: cherryPokeMartUrl,
     en: "Buy Poke Balls, Potions, and other supplies for the journey ahead.",
     tl: "Bumili ng Poke Balls, Potions, at iba pang gamit para sa darating na paglalakbay.",
   },
@@ -266,7 +264,6 @@ const NEWBARK_PLACES: GuideCard[] = [
   },
   {
     name: "General Hospital",
-    img: generalHospitalUrl,
     en: "The town hospital that looks after the people of Newbark Town.",
     tl: "Ang ospital ng bayan na nag-aalaga sa mga tao ng Newbark Town.",
   },
@@ -311,45 +308,75 @@ const NEWBARK_PLACES: GuideCard[] = [
 const CHERRYGROVE_PLACES: GuideCard[] = [
   {
     name: "Sakura Garden",
-    img: "sakura-garden.webp",
+    noImage: true,
     en: "A garden of cherry blossoms where petals drift over the paths in the fragrant breeze.",
     tl: "Isang hardin ng cherry blossoms kung saan lumilipad ang mga talulot sa mabangong hangin.",
   },
   {
     name: "Pokemon Center",
-    img: "cherrygrove-pokemon-center.webp",
+    noImage: true,
     en: "Heal your Pokemon here for free and rest before heading to Route 30.",
     tl: "Pagalingin dito nang libre ang Pokemon mo at magpahinga bago pumunta sa Route 30.",
   },
   {
     name: "Lookout Hill",
-    img: "lookout-hill.webp",
+    noImage: true,
     en: "A hill by the sea with a wide view over Cherrygrove City and the water beyond.",
     tl: "Isang burol sa tabi ng dagat na may malawak na tanawin ng Cherrygrove City at ng tubig sa malayo.",
   },
   {
     name: "Guide Gent's House",
-    img: "guide-gent-house.webp",
+    noImage: true,
     en: "Home of the kind Guide Gent, who shows new Trainers around the city.",
     tl: "Bahay ng mabait na si Guide Gent, na naglilibot sa mga bagong Trainer sa lungsod.",
   },
   {
     name: "Berry Orchard",
-    img: "berry-orchard.webp",
+    noImage: true,
     en: "Rows of Berry trees where Trainers can pick fresh Berries for the road.",
     tl: "Mga hanay ng Berry trees kung saan makakapitas ang mga Trainer ng sariwang Berries para sa biyahe.",
   },
   {
     name: "Poke Mart",
-    img: "cherrygrove-poke-mart.webp",
+    img: cherryPokeMartUrl,
     en: "Buy Poke Balls, Potions, and other supplies for the journey ahead.",
     tl: "Bumili ng Poke Balls, Potions, at iba pang gamit para sa darating na paglalakbay.",
   },
   {
     name: "Cherrygrove Airport",
-    img: "airport-terminal.webp",
+    noImage: true,
     en: "The city's airport terminal, where flights arrive and depart from Cherrygrove.",
     tl: "Ang airport terminal ng lungsod, kung saan dumarating at umaalis ang mga flight mula Cherrygrove.",
+  },
+  {
+    name: "Control Tower",
+    img: controlTowerUrl,
+    en: "The airport control tower, where controllers guide planes safely in and out of Cherrygrove.",
+    tl: "Ang control tower ng airport, kung saan ginagabayan ng mga controller ang mga eroplano papasok at palabas ng Cherrygrove nang ligtas.",
+  },
+  {
+    name: "Airport Terminal",
+    img: airportTerminalUrl,
+    en: "The main terminal building where passengers check in, wait, and board their flights.",
+    tl: "Ang pangunahing terminal building kung saan nagche-check in, naghihintay, at sumasakay ang mga pasahero sa flight nila.",
+  },
+  {
+    name: "Hangar",
+    img: hangarUrl,
+    en: "A large hangar where airplanes are parked, checked, and repaired between flights.",
+    tl: "Isang malaking hangar kung saan ipinaparada, sinusuri, at kinukumpuni ang mga eroplano sa pagitan ng mga flight.",
+  },
+  {
+    name: "Runway",
+    img: runwayUrl,
+    en: "The long runway where planes take off toward the sky and land back in Cherrygrove.",
+    tl: "Ang mahabang runway kung saan lumilipad ang mga eroplano papuntang kalangitan at lumalapag pabalik sa Cherrygrove.",
+  },
+  {
+    name: "Route 29 Gate",
+    img: route29GateUrl,
+    en: "The gate at the south of Cherrygrove City, where the road continues to Route 29 and Newbark Town.",
+    tl: "Ang gate sa timog ng Cherrygrove City, kung saan nagpapatuloy ang daan papuntang Route 29 at Newbark Town.",
   },
 ];
 
@@ -724,6 +751,21 @@ type DexRowValue = {
   levelTo: number;
   encounterRate: number;
   method?: string;
+  /* Progression requirement, separate from the Special method and
+     available on every encounter type (Day / Night / Special). */
+  reqBadges?: number;
+  reqChampion?: boolean;
+  reqPostGame?: boolean;
+  reqKind?: "holiday" | "day" | "time";
+  reqValue?: string;
+  /* "Pokemon on your party": which Pokemon (or Egg, dex 0) triggers it. */
+  triggerDex?: number;
+  triggerName?: string;
+  /* Player Birthday holiday: month 1-12, day 1-31. */
+  birthdayMonth?: number;
+  birthdayDay?: number;
+  /* Special Encounter only: true = static in overworld, false = grass/water. */
+  staticEncounter?: boolean;
 };
 
 type DexEntry = {
@@ -737,25 +779,32 @@ type DexEntry = {
     levelTo?: number;
     encounterRate?: number;
     method?: string;
+    reqBadges?: number;
+    reqChampion?: boolean;
+    reqPostGame?: boolean;
+    /* Legacy: Specific Badge rows saved before Progression existed. */
+    reqBadge?: number;
+    reqKind?: "holiday" | "day" | "time";
+    reqValue?: string;
+    triggerDex?: number;
+    triggerName?: string;
+    birthdayMonth?: number;
+    birthdayDay?: number;
+    staticEncounter?: boolean;
     /* Legacy fields from older saved rows, migrated on read. */
     level?: string;
     rate?: number;
   };
 };
 
-async function api(action: string, args: Record<string, unknown>) {
-  const res = await fetch("actions", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ action, args }),
-  });
-  const body = await res.json().catch(() => null);
-  if (!res.ok || !body || body.error) {
-    throw new Error(
-      (body && body.error) || `Request failed (${res.status})`,
-    );
-  }
-  return body.data;
+async function api(action: string, args: Record<string, any>) {
+  const key = "dexnav:" + args.collection;
+  const rows = JSON.parse(localStorage.getItem(key) || "[]");
+  if (action === "records.list") return { records: rows };
+  if (action === "records.create") { const r={id:Date.now().toString(36)+Math.random().toString(36).slice(2), value:args.value}; rows.push(r); localStorage.setItem(key,JSON.stringify(rows)); return r; }
+  if (action === "records.replace") { const i=rows.findIndex((r:any)=>r.id===args.id); if(i>=0) rows[i]={id:args.id,value:args.value}; localStorage.setItem(key,JSON.stringify(rows)); return rows[i]; }
+  if (action === "records.delete") { localStorage.setItem(key,JSON.stringify(rows.filter((r:any)=>r.id!==args.id))); return {deleted:true}; }
+  throw new Error(action);
 }
 
 /* Each encounter area has its own separate Dex Nav data, keyed by area
@@ -822,7 +871,7 @@ function GuideCardGrid({
             key={card.name}
             className="overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] shadow-sm"
           >
-            {card.img ? (
+            {card.noImage ? null : card.img ? (
               <button
                 type="button"
                 onClick={() => onZoom(card)}
@@ -1018,6 +1067,7 @@ const METHODS = [
   "Fishing - Super Rod",
   "Using Honey",
   "Pokemon on your party",
+  "Listening Pokegear Radio",
 ] as const;
 
 /* Older saved rows used slightly different method names; map them onto
@@ -1030,10 +1080,162 @@ const LEGACY_METHODS: Record<string, string> = {
   "With Pokemon on your party": "Pokemon on your party",
 };
 
+/* Requirement choices for Special Encounter: every special method
+   above (Headbutt, Listening Pokegear Radio, ...) plus Specific
+   Date/Time. Badges / Champion / Post Game are NOT here — they live
+   in the separate Progression requirement selector on every form. */
+const REQUIREMENTS = [
+  ...METHODS,
+  "Specific Date/Time",
+  "No Requirement",
+] as const;
+
+const HOLIDAYS = [
+  "Christmas Dec 25",
+  "New Year Jan 1",
+  "Halloween Oct 31",
+  "Valentine Feb 14",
+  "Player Birthday",
+  "Chinese New Year",
+  "Pokemon Day Feb 27",
+  "April Fools Apr 1",
+  "Easter",
+  "Mother's Day",
+  "Father's Day",
+  "Independence Day Jun 12",
+  "Tanabata Jul 7",
+] as const;
+
+const MONTH_SHORT = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+] as const;
+
+/* Player Birthday month/day, clamped to a real date (Feb 29 allowed). */
+function clampBirthday(month: number, day: number): { month: number; day: number } {
+  const m = clampInt(Number.isFinite(month) ? month : 1, 1, 12);
+  const maxDay = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+  return { month: m, day: clampInt(Number.isFinite(day) ? day : 1, 1, maxDay) };
+}
+const WEEK_DAYS = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+] as const;
+const DAY_TIMES = [
+  "Midnight 12:00 AM-1:00 AM",
+  "Morning 5:00 AM-11:00 AM",
+  "Afternoon 11:00 AM-5:00 PM",
+  "Evening 5:00 PM-8:00 PM",
+  "Night 8:00 PM-5:00 AM",
+] as const;
+
+/* Older saved rows used the plain time names; map them to the ranges. */
+const LEGACY_DAY_TIMES: Record<string, string> = {
+  "Midnight 12:00 AM": DAY_TIMES[0],
+  Morning: DAY_TIMES[1],
+  Afternoon: DAY_TIMES[2],
+  Evening: DAY_TIMES[3],
+  Night: DAY_TIMES[4],
+};
+
 function normalizeMethod(method?: string): string {
-  if (method && (METHODS as readonly string[]).includes(method)) return method;
+  /* Legacy progression methods move to the Progression requirement
+     (see parseEntry); the Special method itself becomes none. */
+  if (
+    method === "Specific Badge" ||
+    method === "Champion" ||
+    method === "Post Game"
+  )
+    return "No Requirement";
+  if (method && (REQUIREMENTS as readonly string[]).includes(method))
+    return method;
   if (method && LEGACY_METHODS[method]) return LEGACY_METHODS[method];
   return METHODS[0];
+}
+
+/* Chinese New Year date per year: [month index, day]. */
+const CHINESE_NEW_YEAR: Record<number, [number, number]> = {
+  2024: [1, 10], 2025: [0, 29], 2026: [1, 17], 2027: [1, 6],
+  2028: [0, 26], 2029: [1, 13], 2030: [1, 3], 2031: [0, 23],
+  2032: [1, 11], 2033: [0, 31], 2034: [1, 19], 2035: [1, 8],
+  2036: [0, 28], 2037: [1, 15], 2038: [1, 4], 2039: [0, 24],
+  2040: [1, 12], 2041: [1, 1], 2042: [0, 22], 2043: [1, 10],
+  2044: [0, 30], 2045: [1, 17], 2046: [1, 6], 2047: [0, 26],
+  2048: [1, 14], 2049: [1, 2], 2050: [0, 23],
+};
+
+/* Western Easter Sunday for a year: [month index, day] (computus). */
+function easterSunday(year: number): [number, number] {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return [month - 1, day];
+}
+
+/* Day-of-month of the nth Sunday of a month (Mother's / Father's Day). */
+function nthSundayDay(year: number, month: number, n: number): number {
+  const firstWeekday = new Date(year, month, 1).getDay();
+  return 1 + ((7 - firstWeekday) % 7) + (n - 1) * 7;
+}
+
+/* Specific Date/Time is active when the phone's date/time matches. */
+function isDateTimeActive(
+  kind: string | undefined,
+  value: string | undefined,
+  now: Date,
+  birthdayMonth?: number,
+  birthdayDay?: number,
+): boolean {
+  if (kind === "holiday") {
+    if (value === "Player Birthday") {
+      if (!birthdayMonth || !birthdayDay) return false;
+      const b = clampBirthday(birthdayMonth, birthdayDay);
+      return now.getMonth() === b.month - 1 && now.getDate() === b.day;
+    }
+    const year = now.getFullYear();
+    const dates: Record<string, [number, number] | undefined> = {
+      "Christmas Dec 25": [11, 25],
+      "New Year Jan 1": [0, 1],
+      "Halloween Oct 31": [9, 31],
+      "Valentine Feb 14": [1, 14],
+      "Chinese New Year": CHINESE_NEW_YEAR[year],
+      "Pokemon Day Feb 27": [1, 27],
+      "April Fools Apr 1": [3, 1],
+      Easter: easterSunday(year),
+      "Mother's Day": [4, nthSundayDay(year, 4, 2)],
+      "Father's Day": [5, nthSundayDay(year, 5, 3)],
+      "Independence Day Jun 12": [5, 12],
+      "Tanabata Jul 7": [6, 7],
+    };
+    const d = value ? dates[value] : undefined;
+    return !!d && now.getMonth() === d[0] && now.getDate() === d[1];
+  }
+  if (kind === "day") return WEEK_DAYS[now.getDay()] === value;
+  if (kind === "time") {
+    const h = now.getHours();
+    if (value?.startsWith("Midnight")) return h === 0;
+    if (value?.startsWith("Morning")) return h >= 5 && h < 11;
+    if (value?.startsWith("Afternoon")) return h >= 11 && h < 17;
+    if (value?.startsWith("Evening")) return h >= 17 && h < 20;
+    if (value?.startsWith("Night")) return h >= 20 || h < 5;
+  }
+  return false;
 }
 
 type EditorDraft = {
@@ -1043,6 +1245,16 @@ type EditorDraft = {
   levelTo: string;
   rate: string;
   method: string;
+  reqBadges: number;
+  reqChampion: boolean;
+  reqPostGame: boolean;
+  reqKind: "holiday" | "day" | "time";
+  reqValue: string;
+  /* Trigger Pokemon for "Pokemon on your party": dex number, 0 = Egg. */
+  triggerDex: number;
+  birthdayMonth: string;
+  birthdayDay: string;
+  staticEncounter: boolean;
 };
 
 function clampInt(value: number, min: number, max: number): number {
@@ -1072,6 +1284,77 @@ function parseEntry(entry: DexEntry): DexRowValue {
   levelTo = clampInt(levelTo, 2, 100);
   if (levelTo < levelFrom) [levelFrom, levelTo] = [levelTo, levelFrom];
   const rawRate = Number(entry.value.encounterRate ?? entry.value.rate);
+  const rawMethod = entry.value.method;
+  const method =
+    entry.value.period === "special" ? normalizeMethod(rawMethod) : undefined;
+  /* Progression requirement: new fields, or migrated from a legacy
+     Specific Badge / Champion / Post Game Special method. */
+  const reqBadgesRaw = Number(
+    entry.value.reqBadges ??
+      (rawMethod === "Specific Badge" ? entry.value.reqBadge : undefined),
+  );
+  const reqBadges = Number.isFinite(reqBadgesRaw)
+    ? clampInt(reqBadgesRaw, 0, 8)
+    : 0;
+  const reqChampion =
+    entry.value.reqChampion === true || rawMethod === "Champion";
+  const reqPostGame =
+    entry.value.reqPostGame === true || rawMethod === "Post Game";
+  const reqKind =
+    method === "Specific Date/Time"
+      ? (entry.value.reqKind ?? "holiday")
+      : undefined;
+  let reqValue: string | undefined;
+  if (method === "Specific Date/Time") {
+    const saved = entry.value.reqValue ?? "";
+    if (reqKind === "time") {
+      reqValue =
+        LEGACY_DAY_TIMES[saved] ??
+        ((DAY_TIMES as readonly string[]).includes(saved) ? saved : DAY_TIMES[0]);
+    } else if (reqKind === "day") {
+      reqValue = (WEEK_DAYS as readonly string[]).includes(saved)
+        ? saved
+        : WEEK_DAYS[0];
+    } else {
+      reqValue = (HOLIDAYS as readonly string[]).includes(saved)
+        ? saved
+        : HOLIDAYS[0];
+    }
+  }
+  /* Trigger Pokemon (0 = Egg) for "Pokemon on your party" rows. */
+  let triggerDex: number | undefined;
+  if (method === "Pokemon on your party") {
+    const rawTrigger = Number(entry.value.triggerDex);
+    if (
+      entry.value.triggerDex != null &&
+      Number.isFinite(rawTrigger) &&
+      rawTrigger >= 0 &&
+      rawTrigger <= POKEMON.length
+    ) {
+      triggerDex = Math.trunc(rawTrigger);
+    } else if (entry.value.triggerName === "Egg") {
+      triggerDex = 0;
+    } else if (entry.value.triggerName) {
+      triggerDex = findDexByName(entry.value.triggerName) ?? undefined;
+    }
+  }
+  const triggerName =
+    triggerDex === 0
+      ? "Egg"
+      : triggerDex
+        ? pokemonByDex(triggerDex).label
+        : method === "Pokemon on your party"
+          ? entry.value.triggerName
+          : undefined;
+  const birthday =
+    method === "Specific Date/Time" &&
+    reqKind === "holiday" &&
+    reqValue === "Player Birthday"
+      ? clampBirthday(
+          Number(entry.value.birthdayMonth) || 1,
+          Number(entry.value.birthdayDay) || 1,
+        )
+      : null;
   return {
     period: entry.value.period,
     name: pokemonByDex(dex).name,
@@ -1080,9 +1363,19 @@ function parseEntry(entry: DexEntry): DexRowValue {
     levelFrom,
     levelTo,
     encounterRate: Number.isFinite(rawRate) ? clampInt(rawRate, 1, 99) : 10,
-    method:
+    method,
+    reqBadges,
+    reqChampion,
+    reqPostGame,
+    reqKind,
+    reqValue,
+    triggerDex,
+    triggerName,
+    birthdayMonth: birthday?.month,
+    birthdayDay: birthday?.day,
+    staticEncounter:
       entry.value.period === "special"
-        ? normalizeMethod(entry.value.method)
+        ? entry.value.staticEncounter === true
         : undefined,
   };
 }
@@ -1100,10 +1393,54 @@ function displayName(row: { dex: number; name: string; form: string }): string {
   return `${label} ${row.form}`;
 }
 
-function conditionLabel(row: { period: Period; method?: string }): string {
+function conditionLabel(row: {
+  period: Period;
+  method?: string;
+  reqValue?: string;
+  triggerName?: string;
+  birthdayMonth?: number;
+  birthdayDay?: number;
+}): string {
   if (row.period === "day") return "Day only";
   if (row.period === "night") return "Night only";
+  if (row.method === "Pokemon on your party")
+    return row.triggerName
+      ? `Pokemon on your party: ${row.triggerName}`
+      : "Pokemon on your party";
+  if (row.method === "Specific Date/Time") {
+    if (
+      row.reqValue === "Player Birthday" &&
+      row.birthdayMonth &&
+      row.birthdayDay
+    ) {
+      const b = clampBirthday(row.birthdayMonth, row.birthdayDay);
+      return `Player Birthday · ${MONTH_SHORT[b.month - 1]} ${b.day}`;
+    }
+    return row.reqValue ?? HOLIDAYS[0];
+  }
   return row.method ?? METHODS[0];
+}
+
+function staticLabel(on?: boolean): string {
+  return on ? "Static: ON" : "Static: OFF";
+}
+
+/* Progression requirement label, shown on the entry whenever any part
+   is set, combined when several are set, e.g.
+   "Requirement: 5 Badges · Champion · Post Game".
+   Display label only: it never hides or filters an entry.
+   Null when nothing is set. */
+function progressionLabel(row: {
+  reqBadges?: number;
+  reqChampion?: boolean;
+  reqPostGame?: boolean;
+}): string | null {
+  const parts: string[] = [];
+  if (row.reqBadges && row.reqBadges > 0)
+    parts.push(`${row.reqBadges} ${row.reqBadges === 1 ? "Badge" : "Badges"}`);
+  if (row.reqChampion) parts.push("Champion");
+  if (row.reqPostGame) parts.push("Post Game");
+  return parts.length > 0 ? `Requirement: ${parts.join(" · ")}` : null;
 }
 
 const PERIOD_RANK: Record<Period, number> = { day: 0, night: 1, special: 2 };
@@ -1160,11 +1497,14 @@ function PokemonPicker({
   fallbackName,
   label,
   onSelect,
+  includeEgg = false,
 }: {
   dex: number | null;
   fallbackName?: string;
   label: string;
   onSelect: (dex: number) => void;
+  /* Trigger Pokemon picker only: "Egg" is an extra option (dex 0). */
+  includeEgg?: boolean;
 }) {
   const [query, setQuery] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
@@ -1174,7 +1514,12 @@ function PokemonPicker({
      screen stay exactly where they were (no jump). */
   const pendingAdjustRef = useRef<number | null>(null);
   const touchYRef = useRef<number | null>(null);
-  const currentLabel = dex ? pokemonByDex(dex).label : (fallbackName ?? "");
+  const currentLabel =
+    includeEgg && dex === 0
+      ? "Egg"
+      : dex
+        ? pokemonByDex(dex).label
+        : (fallbackName ?? "");
   /* A new search resets the window to start at its first match (or
      #0001 with no search); scrolling then slides that window up/down. */
   const searchStartDex = pokemonWindowStart(query ?? "");
@@ -1198,6 +1543,12 @@ function PokemonPicker({
     windowStart != null && endDex != null
       ? `${shown.length} Pokemon · ${fmtDex(windowStart)}-${fmtDex(endDex)}`
       : null;
+
+  /* Egg sits at the top of the Trigger Pokemon list; it stays visible
+     while the search could still match "Egg". */
+  const eggQuery = cleanPokemonSearch(query ?? "");
+  const eggVisible =
+    includeEgg && (!eggQuery || "egg".startsWith(eggQuery));
 
   /* After a slide, shift the scroll position by the rows added/removed
      above, before paint, so the visible Pokemon do not move. */
@@ -1303,7 +1654,11 @@ function PokemonPicker({
           setQuery(null);
         }}
         onKeyDown={(e) => {
-          if (e.key === "Enter" && searchStartDex != null) {
+          if (e.key === "Enter" && includeEgg && eggQuery === "egg") {
+            e.preventDefault();
+            pick(0);
+            e.currentTarget.blur();
+          } else if (e.key === "Enter" && searchStartDex != null) {
             e.preventDefault();
             pick(searchStartDex);
             e.currentTarget.blur();
@@ -1351,17 +1706,35 @@ function PokemonPicker({
               shiftWindowBack();
             }
           }}
-          className="absolute inset-x-0 top-full z-30 mt-1 max-h-[280px] overflow-y-auto overscroll-contain rounded-xl border border-[var(--line)] bg-white shadow-xl"
+          className="mt-1 max-h-[280px] overflow-y-auto overscroll-contain rounded-xl border border-[var(--line)] bg-white shadow-sm"
         >
-          {shown.length === 0 ? (
+          {shown.length === 0 && !eggVisible ? (
             <p className="px-3 py-2.5 text-sm text-[var(--ink-soft)]">
               No Pokemon matches. / Walang tumugma.
             </p>
           ) : (
             <>
-              <p className="sticky top-0 z-10 border-b border-[var(--line)] bg-white px-3 py-2 text-xs font-extrabold tracking-wide text-[var(--ink-soft)]">
-                {windowHint}
-              </p>
+              {windowHint && (
+                <p className="sticky top-0 z-10 border-b border-[var(--line)] bg-white px-3 py-2 text-xs font-extrabold tracking-wide text-[var(--ink-soft)]">
+                  {windowHint}
+                </p>
+              )}
+              {eggVisible && (
+                <button
+                  type="button"
+                  data-pokemon-row=""
+                  aria-label="Egg"
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    pick(0);
+                  }}
+                  className={`block w-full px-3 py-2 text-left text-sm text-[var(--ink)] hover:bg-[var(--primary)]/10 ${
+                    dex === 0 ? "bg-[var(--primary)]/10 font-bold" : ""
+                  }`}
+                >
+                  Egg
+                </button>
+              )}
               {shown.map((p) => (
                 <button
                   key={p.dex}
@@ -1411,17 +1784,33 @@ function EditorFields({
   /* Selected form is always one of this Pokemon's real forms (legacy
      short names like "Mega" map to "Mega Venusaur", never to Normal). */
   const selectedForm = dexId ? normalizeForm(dexId, draft.form) : forms[0];
+  const reqOptions: readonly string[] =
+    draft.reqKind === "holiday"
+      ? HOLIDAYS
+      : draft.reqKind === "day"
+        ? WEEK_DAYS
+        : DAY_TIMES;
+  const reqKindLabel =
+    draft.reqKind === "holiday"
+      ? "Holiday"
+      : draft.reqKind === "day"
+        ? "Day"
+        : "Time";
   const fieldLabel =
     "mb-1 block text-[11px] font-extrabold uppercase tracking-[0.1em] text-[var(--ink-soft)]";
   const formId = useId();
   const methodId = useId();
+  const reqId = useId();
   const { openFormId, setOpenFormId } = useContext(FormDropdownContext);
   const formOpen = openFormId === formId;
   const methodOpen = openFormId === methodId;
+  const reqOpen = openFormId === reqId;
   const formRef = useRef<HTMLDivElement | null>(null);
   const formPanelRef = useRef<HTMLDivElement | null>(null);
   const methodRef = useRef<HTMLDivElement | null>(null);
   const methodPanelRef = useRef<HTMLDivElement | null>(null);
+  const reqRef = useRef<HTMLDivElement | null>(null);
+  const reqPanelRef = useRef<HTMLDivElement | null>(null);
 
   /* While open: tap outside or Escape closes without changing the form,
      and the panel scrolls so the selected form is in view. */
@@ -1486,6 +1875,38 @@ function EditorFields({
     };
   }, [methodOpen, setOpenFormId]);
 
+  /* Same behavior for the Holiday / Day / Time select: one scrollable
+     dropdown in normal flow, so it pushes the form taller instead of
+     overlapping the content below. */
+  useEffect(() => {
+    if (!reqOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (reqRef.current && !reqRef.current.contains(e.target as Node)) {
+        setOpenFormId(null);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenFormId(null);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKey);
+    const panel = reqPanelRef.current;
+    const selectedRow =
+      panel?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (panel && selectedRow) {
+      panel.scrollTop = Math.max(
+        0,
+        selectedRow.offsetTop -
+          panel.clientHeight / 2 +
+          selectedRow.clientHeight / 2,
+      );
+    }
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [reqOpen, setOpenFormId]);
+
   return (
     <div className="flex min-w-0 flex-col gap-2.5">
       <div className="min-w-0">
@@ -1528,7 +1949,7 @@ function EditorFields({
             ref={formPanelRef}
             role="listbox"
             aria-label={`Form options, ${contextLabel}`}
-            className="absolute inset-x-0 top-full z-30 mt-1 max-h-[260px] overflow-y-auto overscroll-contain rounded-xl border border-[var(--line)] bg-white shadow-xl"
+            className="mt-1 max-h-[260px] overflow-y-auto overscroll-contain rounded-xl border border-[var(--line)] bg-white shadow-sm"
           >
             {forms.map((form) => {
               const isSelected = form === selectedForm;
@@ -1639,13 +2060,13 @@ function EditorFields({
         </div>
         {showMethod && (
           <div className="relative min-w-0" ref={methodRef}>
-            <span className={fieldLabel}>Method · {METHODS.length}</span>
+            <span className={fieldLabel}>Requirement · {REQUIREMENTS.length}</span>
             <button
               type="button"
               onClick={() => setOpenFormId(methodOpen ? null : methodId)}
               aria-haspopup="listbox"
               aria-expanded={methodOpen}
-              aria-label={`Method, ${contextLabel}: ${draft.method}. ${METHODS.length} options`}
+              aria-label={`Requirement, ${contextLabel}: ${draft.method}. ${REQUIREMENTS.length} options`}
               className="flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-[var(--line)] bg-white px-2.5 text-left text-sm font-semibold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
             >
               <span className="min-w-0 [overflow-wrap:anywhere]">
@@ -1662,10 +2083,10 @@ function EditorFields({
               <div
                 ref={methodPanelRef}
                 role="listbox"
-                aria-label={`Method options, ${contextLabel}`}
-                className="absolute inset-x-0 top-full z-30 mt-1 max-h-[240px] overflow-y-auto overscroll-contain rounded-xl border border-[var(--line)] bg-white shadow-xl"
+                aria-label={`Requirement options, ${contextLabel}`}
+                className="mt-1 max-h-[240px] overflow-y-auto overscroll-contain rounded-xl border border-[var(--line)] bg-white shadow-sm"
               >
-                {METHODS.map((method) => {
+                {REQUIREMENTS.map((method) => {
                   const isSelected = method === draft.method;
                   return (
                     <button
@@ -1673,7 +2094,7 @@ function EditorFields({
                       type="button"
                       role="option"
                       aria-selected={isSelected}
-                      aria-label={`Method ${method}, ${contextLabel}`}
+                      aria-label={`Requirement ${method}, ${contextLabel}`}
                       onClick={() => {
                         setOpenFormId(null);
                         onChange({ ...draft, method });
@@ -1691,8 +2112,293 @@ function EditorFields({
                 })}
               </div>
             )}
+            {draft.method === "Pokemon on your party" && (
+              <div className="mt-2">
+                <span className={fieldLabel}>Trigger Pokemon</span>
+                <PokemonPicker
+                  dex={draft.triggerDex}
+                  includeEgg
+                  label={`Trigger Pokemon, ${contextLabel}`}
+                  onSelect={(triggerDex) =>
+                    onChange({ ...draft, triggerDex })
+                  }
+                />
+              </div>
+            )}
+            {draft.method === "Specific Date/Time" && (
+              <div className="mt-2">
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Date/Time type">
+                  {(
+                    [
+                      ["holiday", "Holiday", HOLIDAYS[0]],
+                      ["day", "Day", WEEK_DAYS[0]],
+                      ["time", "Time", DAY_TIMES[0]],
+                    ] as const
+                  ).map(([kind, label, first]) => (
+                    <button
+                      key={kind}
+                      type="button"
+                      onClick={() => {
+                        setOpenFormId(null);
+                        onChange({ ...draft, reqKind: kind, reqValue: first });
+                      }}
+                      aria-pressed={draft.reqKind === kind}
+                      className={`rounded-full border px-2.5 py-1 text-xs font-bold ${
+                        draft.reqKind === kind
+                          ? "border-[var(--primary)] bg-[var(--primary)] text-white"
+                          : "border-[var(--line)] bg-white text-[var(--ink)]"
+                      }`}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                {/* One scrollable select for the chosen category, in
+                    normal flow: opening it makes the form taller and
+                    pushes content below down — no overlap, no long
+                    chip list. */}
+                <div className="mt-2 min-w-0" ref={reqRef}>
+                  <span className={fieldLabel}>
+                    {reqKindLabel} · {reqOptions.length}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFormId(reqOpen ? null : reqId)}
+                    aria-haspopup="listbox"
+                    aria-expanded={reqOpen}
+                    aria-label={`${reqKindLabel} select, ${contextLabel}: ${draft.reqValue}. ${reqOptions.length} options`}
+                    className="flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-[var(--line)] bg-white px-2.5 text-left text-sm font-semibold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                  >
+                    <span className="min-w-0 [overflow-wrap:anywhere]">
+                      {draft.reqValue}
+                    </span>
+                    <ChevronDown
+                      className={`h-4 w-4 shrink-0 text-[var(--ink-soft)] transition ${
+                        reqOpen ? "rotate-180" : ""
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {reqOpen && (
+                    <div
+                      ref={reqPanelRef}
+                      role="listbox"
+                      aria-label={`${reqKindLabel} options, ${contextLabel}`}
+                      className="mt-1 max-h-[220px] overflow-y-auto overscroll-contain rounded-xl border border-[var(--line)] bg-white shadow-sm"
+                    >
+                      {reqOptions.map((option) => {
+                        const isSelected = option === draft.reqValue;
+                        return (
+                          <button
+                            key={option}
+                            type="button"
+                            role="option"
+                            aria-selected={isSelected}
+                            aria-label={`Specific Date/Time ${option}`}
+                            onClick={() => {
+                              setOpenFormId(null);
+                              onChange({ ...draft, reqValue: option });
+                            }}
+                            className={`flex w-full items-center justify-between gap-2 px-3 py-2.5 text-left text-sm leading-snug [overflow-wrap:anywhere] ${
+                              isSelected
+                                ? "bg-[var(--accent)] font-bold text-white"
+                                : "text-[var(--ink)] hover:bg-[var(--primary)]/10"
+                            }`}
+                          >
+                            <span className="min-w-0">{option}</span>
+                            {isSelected && <span aria-hidden="true">✓</span>}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+                {draft.reqKind === "holiday" &&
+                  draft.reqValue === "Player Birthday" && (
+                    <div className="mt-2 grid grid-cols-2 gap-2">
+                      <div className="min-w-0">
+                        <span className={fieldLabel}>Month</span>
+                        <input
+                          type="number"
+                          inputMode="numeric"
+                          min={1}
+                          max={12}
+                          value={draft.birthdayMonth}
+                          onChange={(e) =>
+                            onChange({ ...draft, birthdayMonth: e.target.value })
+                          }
+                          onBlur={() => {
+                            const b = clampBirthday(
+                              Number(draft.birthdayMonth) || 1,
+                              Number(draft.birthdayDay) || 1,
+                            );
+                            onChange({
+                              ...draft,
+                              birthdayMonth: String(b.month),
+                              birthdayDay: String(b.day),
+                            });
+                          }}
+                          placeholder="1"
+                          aria-label={`Player Birthday month, ${contextLabel}`}
+                          autoComplete="off"
+                          className="h-11 w-full min-w-0 rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-base font-semibold text-[var(--ink)] placeholder:font-normal placeholder:text-[var(--ink-soft)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                        />
+                      </div>
+                      <div className="min-w-0">
+                        <span className={fieldLabel}>Day</span>
+                        <input
+                          type="number"
+                          inputMode="numeric"
+                          min={1}
+                          max={31}
+                          value={draft.birthdayDay}
+                          onChange={(e) =>
+                            onChange({ ...draft, birthdayDay: e.target.value })
+                          }
+                          onBlur={() => {
+                            const b = clampBirthday(
+                              Number(draft.birthdayMonth) || 1,
+                              Number(draft.birthdayDay) || 1,
+                            );
+                            onChange({
+                              ...draft,
+                              birthdayMonth: String(b.month),
+                              birthdayDay: String(b.day),
+                            });
+                          }}
+                          placeholder="1"
+                          aria-label={`Player Birthday day, ${contextLabel}`}
+                          autoComplete="off"
+                          className="h-11 w-full min-w-0 rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-base font-semibold text-[var(--ink)] placeholder:font-normal placeholder:text-[var(--ink-soft)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                        />
+                      </div>
+                    </div>
+                  )}
+              </div>
+            )}
           </div>
         )}
+      </div>
+      {showMethod && (
+        <div className="min-w-0">
+          <span className={fieldLabel}>Static Encounter</span>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={draft.staticEncounter}
+            aria-label={`Static Encounter, ${contextLabel}`}
+            onClick={() =>
+              onChange({ ...draft, staticEncounter: !draft.staticEncounter })
+            }
+            className={`flex min-h-[48px] w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-sm font-extrabold leading-snug shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
+              draft.staticEncounter
+                ? "border-[var(--primary)] bg-[var(--primary)]/10 text-[var(--primary-deep)]"
+                : "border-[var(--line)] bg-white text-[var(--ink)]"
+            }`}
+          >
+            <span className="min-w-0 [overflow-wrap:anywhere]">
+              {staticLabel(draft.staticEncounter)}
+            </span>
+            <span
+              aria-hidden="true"
+              className={`relative h-7 w-[52px] shrink-0 rounded-full shadow-inner transition-colors ${
+                draft.staticEncounter ? "bg-[var(--primary)]" : "bg-gray-400"
+              }`}
+            >
+              <span
+                className="absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all duration-200"
+                style={{
+                  left: draft.staticEncounter
+                    ? "calc(100% - 1.625rem)"
+                    : "0.125rem",
+                }}
+              />
+            </span>
+          </button>
+        </div>
+      )}
+      {/* Progression requirement: on every add form (Day / Night /
+          Special), separate from the Special method dropdown. */}
+      <div className="min-w-0 rounded-xl border border-[var(--line)] bg-white/60 p-2.5">
+        <span className={fieldLabel}>Progression Requirement</span>
+        <span className={fieldLabel}>Required Badges</span>
+        <div
+          className="flex flex-wrap gap-1.5"
+          role="group"
+          aria-label={`Required Badges, ${contextLabel}`}
+        >
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+            <button
+              key={n}
+              type="button"
+              onClick={() => onChange({ ...draft, reqBadges: n })}
+              aria-pressed={draft.reqBadges === n}
+              aria-label={`Required Badges ${n}, ${contextLabel}`}
+              className={`h-9 min-w-9 rounded-lg border px-2 text-sm font-extrabold ${
+                draft.reqBadges === n
+                  ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                  : "border-[var(--line)] bg-white text-[var(--ink)]"
+              }`}
+            >
+              {n}
+            </button>
+          ))}
+        </div>
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {(
+            [
+              ["Champion", "reqChampion"],
+              ["Post Game", "reqPostGame"],
+            ] as const
+          ).map(([label, key]) => {
+            const on = draft[key];
+            return (
+              <button
+                key={key}
+                type="button"
+                role="switch"
+                aria-checked={on}
+                aria-label={`${label} requirement, ${contextLabel}`}
+                onClick={() =>
+                  onChange(
+                    key === "reqChampion"
+                      ? { ...draft, reqChampion: !on }
+                      : { ...draft, reqPostGame: !on },
+                  )
+                }
+                className={`flex min-h-[44px] items-center gap-2 rounded-full border px-3 py-1 shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] ${
+                  on
+                    ? "border-[var(--primary)] bg-[var(--primary)]/10"
+                    : "border-[var(--line)] bg-white"
+                }`}
+              >
+                <span className="text-sm font-extrabold text-[var(--ink)]">
+                  {label}
+                </span>
+                <span
+                  className={`min-w-8 text-center text-sm font-extrabold ${
+                    on ? "text-[var(--primary)]" : "text-[var(--ink-soft)]"
+                  }`}
+                >
+                  {on ? "ON" : "OFF"}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className={`relative h-7 w-[52px] shrink-0 rounded-full shadow-inner transition-colors ${
+                    on ? "bg-[var(--primary)]" : "bg-gray-400"
+                  }`}
+                >
+                  <span
+                    className="absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all duration-200"
+                    style={{
+                      left: on ? "calc(100% - 1.625rem)" : "0.125rem",
+                    }}
+                  />
+                </span>
+              </button>
+            );
+          })}
+        </div>
       </div>
       <div className="min-w-0">{trailing}</div>
     </div>
@@ -1704,16 +2410,29 @@ function EditorFields({
 function AddedRow({
   entry,
   deleting,
+  now,
   onUpdate,
   onDelete,
 }: {
   entry: DexEntry;
   deleting: boolean;
+  now: Date;
   onUpdate: (entry: DexEntry, value: DexRowValue) => Promise<boolean>;
   onDelete: (entry: DexEntry) => void;
 }) {
   const row = parseEntry(entry);
   const name = displayName(row);
+  const isDateTime = row.method === "Specific Date/Time";
+  const activeNow =
+    isDateTime &&
+    isDateTimeActive(
+      row.reqKind,
+      row.reqValue,
+      now,
+      row.birthdayMonth,
+      row.birthdayDay,
+    );
+  const progression = progressionLabel(row);
   const [levelFrom, setLevelFrom] = useState(String(row.levelFrom));
   const [levelTo, setLevelTo] = useState(String(row.levelTo));
   const [rate, setRate] = useState(String(row.encounterRate));
@@ -1721,7 +2440,25 @@ function AddedRow({
 
   async function commit(patch: Partial<DexRowValue>) {
     const value: DexRowValue = { ...row, ...patch };
-    if (value.period !== "special") delete value.method;
+    if (value.period !== "special") {
+      delete value.method;
+      delete value.reqKind;
+      delete value.reqValue;
+      delete value.staticEncounter;
+    }
+    if (value.method !== "Pokemon on your party") {
+      delete value.triggerDex;
+      delete value.triggerName;
+    }
+    if (
+      !(
+        value.method === "Specific Date/Time" &&
+        value.reqValue === "Player Birthday"
+      )
+    ) {
+      delete value.birthdayMonth;
+      delete value.birthdayDay;
+    }
     const ok = await onUpdate(entry, value);
     if (!ok) {
       setLevelFrom(String(row.levelFrom));
@@ -1767,7 +2504,11 @@ function AddedRow({
     "h-8 w-10 min-w-0 rounded-md border border-[var(--line)] bg-white px-1 text-center text-[15px] font-bold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]";
 
   return (
-    <li className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 sm:grid sm:grid-cols-[minmax(0,1fr)_8.5rem_5rem_10rem_2.25rem] sm:gap-2">
+    <li
+      className={`flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 sm:grid sm:grid-cols-[minmax(0,1fr)_8.5rem_5rem_10rem_2.25rem] sm:gap-2 ${
+        isDateTime && !activeNow ? "bg-gray-100 opacity-60 grayscale" : ""
+      }`}
+    >
       <span className="min-w-[6.5rem] flex-1 text-[15px] font-bold leading-snug text-[var(--ink)] [overflow-wrap:anywhere] sm:min-w-0">
         {name}
       </span>
@@ -1836,8 +2577,31 @@ function AddedRow({
         />
         %
       </span>
-      <span className="rounded-full bg-[var(--primary)]/10 px-2.5 py-1 text-xs font-bold leading-snug text-[var(--primary-deep)] [overflow-wrap:anywhere]">
-        {conditionLabel(row)}
+      <span className="flex flex-wrap items-center gap-1.5">
+        <span
+          className={`rounded-full px-2.5 py-1 text-xs font-bold leading-snug [overflow-wrap:anywhere] ${
+            isDateTime && !activeNow
+              ? "bg-gray-300 text-gray-600"
+              : "bg-[var(--primary)]/10 text-[var(--primary-deep)]"
+          }`}
+        >
+          {conditionLabel(row)}
+        </span>
+        {progression && (
+          <span className="rounded-full bg-[var(--accent)]/10 px-2.5 py-1 text-xs font-bold leading-snug text-[var(--accent)] [overflow-wrap:anywhere]">
+            {progression}
+          </span>
+        )}
+        {row.period === "special" && row.staticEncounter && (
+          <span className="rounded-full bg-[var(--gold)]/25 px-2.5 py-1 text-xs font-bold leading-snug text-[var(--ink)] [overflow-wrap:anywhere]">
+            Static Encounter
+          </span>
+        )}
+        {activeNow && (
+          <span className="rounded-full bg-[var(--primary)] px-2.5 py-1 text-xs font-extrabold tracking-wide text-white">
+            ACTIVE NOW
+          </span>
+        )}
       </span>
       <button
         type="button"
@@ -1863,6 +2627,15 @@ const EMPTY_DRAFT: EditorDraft = {
   levelTo: "",
   rate: "",
   method: METHODS[0],
+  reqBadges: 0,
+  reqChampion: false,
+  reqPostGame: false,
+  reqKind: "holiday",
+  reqValue: HOLIDAYS[0],
+  triggerDex: 0,
+  birthdayMonth: "1",
+  birthdayDay: "1",
+  staticEncounter: false,
 };
 
 /* One of the only three Dex Nav editor columns. Clicking Add saves the
@@ -1880,25 +2653,15 @@ function EditorColumn({
   const Icon = meta.icon;
   const [draft, setDraft] = useState<EditorDraft>(EMPTY_DRAFT);
   const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
   const pendingKey = useRef<string | null>(null);
 
   async function add() {
     if (busy) return;
-    if (!draft.dex) {
-      setError("Pumili muna ng Pokemon. / Pick a Pokemon first.");
-      return;
-    }
+    if (!draft.dex) return;
     const fromRaw = Number(draft.levelFrom);
-    if (draft.levelFrom.trim() === "" || !Number.isFinite(fromRaw)) {
-      setError("Ilagay ang Level From (2-100). / Enter Level From (2-100).");
-      return;
-    }
+    if (draft.levelFrom.trim() === "" || !Number.isFinite(fromRaw)) return;
     const rateRaw = Number(draft.rate);
-    if (draft.rate.trim() === "" || !Number.isFinite(rateRaw)) {
-      setError("Ilagay ang Encounter Rate (1%-99%). / Enter Encounter Rate (1%-99%).");
-      return;
-    }
+    if (draft.rate.trim() === "" || !Number.isFinite(rateRaw)) return;
     let levelFrom = clampInt(fromRaw, 2, 100);
     let levelTo =
       draft.levelTo.trim() === ""
@@ -1909,7 +2672,10 @@ function EditorColumn({
       pendingKey.current = `dex-${areaId}-${meta.id}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
     }
     setBusy(true);
-    setError(null);
+    const birthday = clampBirthday(
+      Number(draft.birthdayMonth) || 1,
+      Number(draft.birthdayDay) || 1,
+    );
     const value: DexRowValue = {
       period: meta.id,
       name: pokemonByDex(draft.dex).name,
@@ -1918,22 +2684,50 @@ function EditorColumn({
       levelFrom,
       levelTo,
       encounterRate: clampInt(rateRaw, 1, 99),
-      ...(meta.id === "special" ? { method: draft.method } : {}),
+      reqBadges: clampInt(draft.reqBadges, 0, 8),
+      reqChampion: draft.reqChampion,
+      reqPostGame: draft.reqPostGame,
+      ...(meta.id === "special"
+        ? {
+            method: draft.method,
+            staticEncounter: draft.staticEncounter,
+            ...(draft.method === "Pokemon on your party"
+              ? {
+                  triggerDex: draft.triggerDex,
+                  triggerName:
+                    draft.triggerDex === 0
+                      ? "Egg"
+                      : pokemonByDex(draft.triggerDex).label,
+                }
+              : {}),
+            ...(draft.method === "Specific Date/Time"
+              ? {
+                  reqKind: draft.reqKind,
+                  reqValue: draft.reqValue,
+                  ...(draft.reqKind === "holiday" &&
+                  draft.reqValue === "Player Birthday"
+                    ? {
+                        birthdayMonth: birthday.month,
+                        birthdayDay: birthday.day,
+                      }
+                    : {}),
+                }
+              : {}),
+          }
+        : {}),
     };
     const ok = await onAdd(value, pendingKey.current);
     if (ok) {
       /* Reset/clear this column right away for the next Pokemon. */
       pendingKey.current = null;
       setDraft(EMPTY_DRAFT);
-    } else {
-      setError("Hindi na-save, subukan ulit. / Could not save, try again.");
     }
     setBusy(false);
   }
 
   return (
     <div className="min-w-0 rounded-xl border border-[var(--line)] bg-[var(--paper)]/60 p-3">
-      <h3 className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.08em] text-[var(--ink)]">
+      <h3 className="mb-3 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.08em] text-[var(--ink)]">
         <span
           className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white"
           style={{ background: meta.tone }}
@@ -1942,31 +2736,16 @@ function EditorColumn({
         </span>
         {meta.label}
       </h3>
-      <p className="mb-3 mt-1.5 text-xs leading-snug text-[var(--ink-soft)]">
-        {meta.id === "day" && "Day only — lalabas lang sa umaga."}
-        {meta.id === "night" && "Night only — lalabas lang sa gabi."}
-        {meta.id === "special" &&
-          "Lalabas lang kapag ginamit ang method. / Only appears when the method is used."}
-      </p>
       <EditorFields
         draft={draft}
         contextLabel={meta.label}
         showMethod={meta.id === "special"}
         onChange={(next) => {
           pendingKey.current = null;
-          setError(null);
           setDraft(next);
         }}
         trailing={
           <>
-            {error && (
-              <p
-                role="alert"
-                className="mb-2 rounded-lg bg-[var(--accent)]/10 px-2.5 py-2 text-xs font-semibold text-[var(--accent)] [overflow-wrap:anywhere]"
-              >
-                {error}
-              </p>
-            )}
             <button
               type="button"
               onClick={() => void add()}
@@ -1988,46 +2767,49 @@ function EditorColumn({
   );
 }
 
-function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
+function DexNav({
+  areaId,
+  areaName,
+}: {
+  areaId: string;
+  areaName: string;
+}) {
   const collection = dexCollectionFor(areaId);
-  /* Per-area Dex Nav On/Off, saved in its own collection so turning one
-     area ON never affects another. Untouched areas have no record and
-     stay OFF automatically. Turning OFF only hides the Dex Nav; added
-     Pokemon rows in `collection` are never deleted by the toggle. */
-  const toggleCollection = `dexnav_toggle_${areaId.replace(/-/g, "_")}`;
+  /* Dex Nav On/Off is local useState only: never saved to the server,
+     starts OFF for every area, and never shows an error message.
+     Turning OFF hides only the editor (Day | Night | Special Encounter
+     buttons and form). The added Pokemon list is a separate permanent
+     "Encounter Pokemon" section directly below this panel: it stays
+     visible always, including when Dex Nav is OFF, and toggling OFF
+     never hides or deletes its entries or requirement labels. */
   const [enabled, setEnabled] = useState(false);
-  const [toggleLoading, setToggleLoading] = useState(true);
-  const [toggleBusy, setToggleBusy] = useState(false);
-  const [toggleError, setToggleError] = useState<string | null>(null);
-  const pendingToggleKey = useRef<{ key: string; enabled: boolean } | null>(
-    null,
-  );
-  /* The switch itself is local state and flips instantly on tap; saving
-     it runs in the background and never blocks or undoes the flip. */
-  const toggleRecordIdRef = useRef<string | null>(null);
-  const toggleSaveChain = useRef<Promise<void>>(Promise.resolve());
-  const userToggledRef = useRef(false);
+  /* Editor tabs: Day is selected by default; only the selected
+     panel shows, the other two stay hidden. */
+  const [activePeriod, setActivePeriod] = useState<Period>("day");
   const [entries, setEntries] = useState<DexEntry[]>([]);
   const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-  const [message, setMessage] = useState<{ kind: "ok" | "error"; text: string } | null>(
-    null,
-  );
+  const [message, setMessage] = useState<string | null>(null);
   const [openFormId, setOpenFormId] = useState<string | null>(null);
   /* Day only first, then Night only, then Special methods; insertion
      order is kept inside each group. */
   const sorted = [...entries].sort(
     (a, b) => PERIOD_RANK[a.value.period] - PERIOD_RANK[b.value.period],
   );
+  /* Added entries ALWAYS show: badge / Champion / Post Game / date /
+     time requirements are display labels only, never a filter. */
+  const visible = sorted;
+  /* Phone date/time for Specific Date/Time ACTIVE NOW, refreshed. */
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    setNow(new Date());
+    const id = window.setInterval(() => setNow(new Date()), 30000);
+    return () => window.clearInterval(id);
+  }, []);
 
   useEffect(() => {
-    if (!enabled) {
-      /* OFF: editor columns and the added list stay hidden (not shown);
-         the saved rows themselves are kept untouched. */
-      setLoading(false);
-      return;
-    }
+    /* Always load the saved rows, even while Dex Nav is OFF: the
+       permanent Encounter Pokemon list below shows them either way. */
     let cancelled = false;
     /* Switching areas starts fresh: never show another area's rows. */
     setLoading(true);
@@ -2045,11 +2827,8 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
             ["day", "night", "special"].includes(r.value.period),
         );
         setEntries(records);
-        setLoadError(null);
       } catch {
-        if (!cancelled) {
-          setLoadError("Saved Dex Nav entries could not be loaded right now.");
-        }
+        /* No error text in the Dex Nav, ever. */
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -2057,107 +2836,16 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
     return () => {
       cancelled = true;
     };
-  }, [collection, enabled]);
+  }, [collection]);
 
-  /* Load this area's saved On/Off state. No saved record = OFF. */
-  useEffect(() => {
-    let cancelled = false;
-    setEnabled(false);
-    setToggleLoading(true);
-    setToggleError(null);
-    (async () => {
-      try {
-        const data = await api("records.list", {
-          collection: toggleCollection,
-        });
-        if (cancelled) return;
-        const records = (data?.records ?? []).filter(
-          (r: { value?: { enabled?: unknown } }) =>
-            r?.value && typeof r.value.enabled === "boolean",
-        );
-        const latest = records.reduce(
-          (
-            best: { id: string; value: { enabled: boolean }; updated_at?: string } | null,
-            r: { id: string; value: { enabled: boolean }; updated_at?: string },
-          ) =>
-            !best ||
-            String(r.updated_at ?? "") >= String(best.updated_at ?? "")
-              ? r
-              : best,
-          null,
-        );
-        if (latest) {
-          if (!toggleRecordIdRef.current) {
-            toggleRecordIdRef.current = latest.id;
-          }
-          /* Never override a switch the user already tapped. */
-          if (!userToggledRef.current) {
-            setEnabled(latest.value.enabled === true);
-          }
-        }
-      } catch {
-        /* Saved On/Off could not be loaded: stay OFF locally; the
-           switch still works the moment it is tapped. */
-      } finally {
-        if (!cancelled) setToggleLoading(false);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [toggleCollection]);
-
-  /* Flip this area's switch instantly from local state: tapping ON
-     shows the Day/Night/Special columns right away, with no waiting
-     on the server. The new On/Off value is then saved in the
-     background (queued, so rapid taps save in order); if that save
-     fails the switch stays as tapped and only a note says it was not
-     saved. Turning OFF hides the Dex Nav without deleting any added
-     Pokemon. */
+  /* Local useState only: flip instantly, never saved to the server,
+     never shows an error. OFF hides only the editor; ON shows the
+     Day/Night/Special editor. The Encounter Pokemon list below stays
+     visible either way and no added Pokemon is ever deleted here. */
   function toggleDexNav() {
     const next = !enabled;
-    userToggledRef.current = true;
     setEnabled(next);
     if (!next) setOpenFormId(null);
-    setToggleError(null);
-    setToggleBusy(true);
-    toggleSaveChain.current = toggleSaveChain.current.then(async () => {
-      try {
-        let saved;
-        if (toggleRecordIdRef.current) {
-          saved = await api("records.replace", {
-            collection: toggleCollection,
-            id: toggleRecordIdRef.current,
-            value: { areaId, enabled: next },
-          });
-        } else {
-          if (
-            !pendingToggleKey.current ||
-            pendingToggleKey.current.enabled !== next
-          ) {
-            pendingToggleKey.current = {
-              key: `dexnav-toggle-${areaId}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
-              enabled: next,
-            };
-          }
-          saved = await api("records.create", {
-            collection: toggleCollection,
-            value: { areaId, enabled: next },
-            idempotency_key: pendingToggleKey.current.key,
-          });
-          pendingToggleKey.current = null;
-        }
-        toggleRecordIdRef.current = saved.id;
-      } catch {
-        setToggleError(
-          next
-            ? "Naka-ON na ang Dex Nav dito; hindi lang na-save ang switch, kaya baka naka-OFF ito pagbalik mo. / Dex Nav is ON here; only saving the switch failed, so it may be OFF when you return."
-            : "Naka-OFF na ang Dex Nav dito; hindi lang na-save ang switch, kaya baka naka-ON ito pagbalik mo. / Dex Nav is OFF here; only saving the switch failed, so it may be ON when you return.",
-        );
-      } finally {
-        setToggleBusy(false);
-      }
-    });
   }
 
   async function addEntry(
@@ -2174,16 +2862,8 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
       setEntries((prev) =>
         prev.some((e) => e.id === created.id) ? prev : [...prev, created],
       );
-      setMessage({
-        kind: "ok",
-        text: `${displayName(value)} added — ${conditionLabel(value)}.`,
-      });
       return true;
     } catch {
-      setMessage({
-        kind: "error",
-        text: "Could not save the row. Check your connection and tap Add again. / Hindi na-save, subukan ulit.",
-      });
       return false;
     }
   }
@@ -2202,13 +2882,9 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
       setEntries((prev) =>
         prev.map((e) => (e.id === entry.id ? replaced : e)),
       );
-      setMessage({ kind: "ok", text: `${displayName(value)} saved.` });
+      setMessage(`${displayName(value)} saved.`);
       return true;
     } catch {
-      setMessage({
-        kind: "error",
-        text: `Could not save the ${displayName(value)} row. Try the change again. / Hindi na-save, subukan ulit.`,
-      });
       return false;
     }
   }
@@ -2219,12 +2895,9 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
     try {
       await api("records.delete", { collection, id: entry.id });
       setEntries((prev) => prev.filter((e) => e.id !== entry.id));
-      setMessage({ kind: "ok", text: `${displayName(parseEntry(entry))} removed.` });
+      setMessage(`${displayName(parseEntry(entry))} removed.`);
     } catch {
-      setMessage({
-        kind: "error",
-        text: `Could not remove ${displayName(parseEntry(entry))}. Try again.`,
-      });
+      /* No error text in the Dex Nav, ever. */
     } finally {
       setDeletingId(null);
     }
@@ -2237,7 +2910,8 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
       className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 shadow-sm sm:p-5"
     >
       {/* Dex Nav On/Off switch for this area only. Default OFF: while OFF,
-          this toggle is the only thing shown in the section. */}
+          only the editor below is hidden; the separate Encounter Pokemon
+          section under this panel stays visible. */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="font-display text-2xl font-bold text-[var(--ink)]">Dex Nav</h2>
         <button
@@ -2270,64 +2944,98 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
               style={{ left: enabled ? "calc(100% - 2rem)" : "0.25rem" }}
             />
           </span>
-          {(toggleLoading || toggleBusy) && (
-            <Loader2
-              className="h-4 w-4 shrink-0 animate-spin text-[var(--ink-soft)]"
-              aria-hidden="true"
-            />
-          )}
         </button>
       </div>
-      {toggleError && (
+      {/* Editor only: hidden while Dex Nav is OFF. */}
+      {enabled && (
+        <>
+          {/* Three tab buttons in one row: Day | Night | Special
+              Encounter. Only the selected editor panel shows; the
+              other two stay mounted but hidden, so switching tabs
+              keeps their entered values. */}
+          <div className="mt-5 w-full max-w-2xl">
+            <div
+              role="tablist"
+              aria-label="Encounter editor"
+              className="flex gap-1.5 sm:gap-2"
+            >
+              {PERIODS.map((p) => {
+                const Icon = p.icon;
+                const isActive = activePeriod === p.id;
+                const tabLabel =
+                  p.id === "special"
+                    ? "Special Encounter"
+                    : p.id === "day"
+                      ? "Day"
+                      : "Night";
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => {
+                      setActivePeriod(p.id);
+                      setOpenFormId(null);
+                    }}
+                    className={`flex min-h-[44px] min-w-0 flex-1 basis-0 items-center justify-center gap-1.5 rounded-xl border px-1.5 py-2 text-center text-[13px] font-extrabold leading-tight shadow-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] sm:px-3 sm:text-sm ${
+                      isActive
+                        ? "border-[var(--primary)] bg-[var(--primary)] text-white"
+                        : "border-[var(--line)] bg-[var(--surface)] text-[var(--ink)]"
+                    }`}
+                  >
+                    <Icon
+                      className="hidden h-4 w-4 shrink-0 min-[480px]:block"
+                      aria-hidden="true"
+                    />
+                    <span className="min-w-0">{tabLabel}</span>
+                  </button>
+                );
+              })}
+            </div>
+            <div className="mt-3">
+              {PERIODS.map((p) => (
+                <div
+                  key={p.id}
+                  role="tabpanel"
+                  aria-label={p.label}
+                  hidden={activePeriod !== p.id}
+                  className={activePeriod === p.id ? "" : "hidden"}
+                >
+                  <EditorColumn meta={p} areaId={areaId} onAdd={addEntry} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
+    </section>
+
+    {/* Separate permanent section directly below the Dex Nav panel:
+        the added Pokemon stay visible always, including when Dex Nav
+        is OFF, with their requirement labels. */}
+    <section
+      aria-label={`${areaName} Encounter Pokemon`}
+      className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 shadow-sm sm:p-5"
+    >
+      <h2 className="font-display text-2xl font-bold text-[var(--ink)]">
+        Encounter Pokemon
+      </h2>
+      {message && (
         <p
-          role="alert"
-          className="mt-3 rounded-xl bg-[var(--accent)]/10 px-3 py-2 text-sm font-semibold text-[var(--accent)] [overflow-wrap:anywhere]"
+          role="status"
+          className="mt-3 rounded-xl bg-[var(--primary)]/10 px-3 py-2 text-sm font-semibold text-[var(--primary-deep)] [overflow-wrap:anywhere]"
         >
-          {toggleError}
+          {message}
         </p>
       )}
-      {enabled && (
-      <>
-
-      <div className="mt-4 flex flex-col gap-3">
-        {message && (
-          <p
-            role="status"
-            className={`rounded-xl px-3 py-2 text-sm font-semibold [overflow-wrap:anywhere] ${
-              message.kind === "ok"
-                ? "bg-[var(--primary)]/10 text-[var(--primary-deep)]"
-                : "bg-[var(--accent)]/10 text-[var(--accent)]"
-            }`}
-          >
-            {message.text}
-          </p>
-        )}
-        {loadError && !loading && (
-          <p role="status" className="rounded-xl bg-[var(--gold)]/20 px-3 py-2 text-sm font-semibold text-[var(--ink)]">
-            {loadError}
-          </p>
-        )}
-      </div>
-
       {loading ? (
-        <p className="mt-5 flex items-center gap-2 text-sm text-[var(--ink-soft)]">
+        <p className="mt-4 flex items-center gap-2 text-sm text-[var(--ink-soft)]">
           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
           Loading saved encounters…
         </p>
       ) : (
         <>
-          {/* Only three editor columns: Day, Night, Special Encounter. */}
-          <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
-            {PERIODS.map((p) => (
-              <EditorColumn key={p.id} meta={p} areaId={areaId} onAdd={addEntry} />
-            ))}
-          </div>
-
-          {/* Added Pokemon list for this route/area, below the columns. */}
-          <div className="mt-7">
-            <h3 className="font-display text-[22px] font-bold text-[var(--ink)]">
-              {areaName}
-            </h3>
             <div
               aria-hidden="true"
               className="mt-3 hidden px-3 text-[11px] font-extrabold uppercase tracking-[0.1em] text-[var(--ink-soft)] sm:grid sm:grid-cols-[minmax(0,1fr)_8.5rem_5rem_10rem_2.25rem] sm:gap-2"
@@ -2338,19 +3046,20 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
               <span>Condition</span>
               <span />
             </div>
-            {sorted.length === 0 ? (
+            {visible.length === 0 ? (
               <p className="mt-3 rounded-xl border border-dashed border-[var(--line)] px-3 py-4 text-sm text-[var(--ink-soft)]">
                 Wala pang Pokemon dito. / No Pokemon added yet.
               </p>
             ) : (
               <ul className="mt-2 divide-y divide-[var(--line)] rounded-xl border border-[var(--line)] bg-[var(--paper)]/50">
-                {sorted.map((entry) => {
+                {visible.map((entry) => {
                   const row = parseEntry(entry);
                   return (
                     <AddedRow
-                      key={`${entry.id}-${row.dex}-${row.form}-${row.levelFrom}-${row.levelTo}-${row.encounterRate}-${row.method ?? ""}`}
+                      key={`${entry.id}-${row.dex}-${row.form}-${row.levelFrom}-${row.levelTo}-${row.encounterRate}-${row.method ?? ""}-${row.reqBadges ?? 0}-${row.reqChampion ? "champion" : ""}-${row.reqPostGame ? "postgame" : ""}-${row.reqValue ?? ""}-${row.triggerName ?? ""}-${row.birthdayMonth ?? ""}-${row.birthdayDay ?? ""}-${row.staticEncounter ? "static-on" : "static-off"}`}
                       entry={entry}
                       deleting={deletingId === entry.id}
+                      now={now}
                       onUpdate={updateEntry}
                       onDelete={(rowEntry) => void deleteEntry(rowEntry)}
                     />
@@ -2358,10 +3067,7 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
                 })}
               </ul>
             )}
-          </div>
         </>
-      )}
-      </>
       )}
     </section>
     </FormDropdownContext.Provider>
@@ -2373,7 +3079,10 @@ function DexNav({ areaId, areaName }: { areaId: string; areaName: string }) {
 export default function App() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
-  const [zoom, setZoom] = useState<{ src: string; alt: string } | null>(null);
+  const [zoom, setZoom] = useState<{
+    src: string;
+    alt: string;
+  } | null>(null);
 
   const selected = useMemo(
     () => INDEX.find((a) => a.id === selectedId) ?? null,
@@ -2600,13 +3309,6 @@ export default function App() {
               Route 29 Gate, papuntang Dark City sa timog ang Route 27, at nasa
               silangan ang Tohjo Falls.
             </p>
-            <div className="mt-8">
-              <DexNav
-                key="newbark-town"
-                areaId="newbark-town"
-                areaName="Newbark Town"
-              />
-            </div>
             <div className="mt-10">
               <GuideCardGrid
                 title="Trainers of Newbark Town"
@@ -2625,6 +3327,15 @@ export default function App() {
                 }
               />
             </div>
+            {/* Dex Nav + Encounter Pokemon: last, at the very bottom,
+                after the description, Trainers, and Places. */}
+            <div className="mt-10">
+              <DexNav
+                key="newbark-town"
+                areaId="newbark-town"
+                areaName="Newbark Town"
+              />
+            </div>
           </article>
         )}
 
@@ -2635,10 +3346,10 @@ export default function App() {
             </h1>
             <div className="mt-4">
               <HeroPhoto
-                src="cherrygrove-city.webp"
+                src={cherrygroveHeaderUrl}
                 alt="Cherrygrove City"
                 onZoom={() =>
-                  setZoom({ src: "cherrygrove-city.webp", alt: "Cherrygrove City" })
+                  setZoom({ src: cherrygroveHeaderUrl, alt: "Cherrygrove City" })
                 }
               />
             </div>
@@ -2654,13 +3365,6 @@ export default function App() {
               manlalakbay para sa airport nito, namamasyal sa Sakura Garden,
               at umaakyat sa Lookout Hill sa tabi ng dagat para sa tanawin.
             </p>
-            <div className="mt-8">
-              <DexNav
-                key="cherrygrove-city"
-                areaId="cherrygrove-city"
-                areaName="Cherrygrove City"
-              />
-            </div>
             <div className="mt-10">
               <GuideCardGrid
                 title="Places"
@@ -2668,6 +3372,15 @@ export default function App() {
                 onZoom={(card) =>
                   card.img && setZoom({ src: card.img, alt: card.name })
                 }
+              />
+            </div>
+            {/* Dex Nav + Encounter Pokemon: last, at the very bottom,
+                after the description and Places. */}
+            <div className="mt-10">
+              <DexNav
+                key="cherrygrove-city"
+                areaId="cherrygrove-city"
+                areaName="Cherrygrove City"
               />
             </div>
           </article>
@@ -2688,7 +3401,11 @@ export default function App() {
               Route 26 branches east toward Tohjo Falls.
             </p>
             <div className="mt-8">
-              <DexNav key="route-29" areaId="route-29" areaName="Route 29" />
+              <DexNav
+                key="route-29"
+                areaId="route-29"
+                areaName="Route 29"
+              />
             </div>
           </article>
         )}
@@ -2716,7 +3433,11 @@ export default function App() {
       </main>
 
       {zoom && (
-        <Lightbox src={zoom.src} alt={zoom.alt} onClose={() => setZoom(null)} />
+        <Lightbox
+          src={zoom.src}
+          alt={zoom.alt}
+          onClose={() => setZoom(null)}
+        />
       )}
     </div>
   );
