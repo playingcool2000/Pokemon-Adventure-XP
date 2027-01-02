@@ -64,7 +64,7 @@ import route29GateUrl from "./assets/736669f0503fe337-image_9932852e7ab2.webp";
 // @ts-ignore - supplied local asset
 import cherryPokeMartUrl from "./assets/a734ee0effb57add-image_91831d7034c6.webp";
 // @ts-ignore - supplied local asset
-import cherrygroveHeaderUrl from "./assets/f763f07278e8e448-image_235e04ae158b.webp";
+import cherrygroveHeaderUrl from "./assets/cherrygrove-map-header.webp";
 /* The remaining Newbark place photos and all Cherrygrove photos are
    plain filename strings in the img field below (e.g.
    "trainer-school.webp"), rendered directly as the img src. */
