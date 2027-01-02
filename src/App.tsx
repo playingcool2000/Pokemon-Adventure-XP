@@ -804,6 +804,9 @@ type DexRowValue = {
   triggerName?: string;
   partyDexes?: number[];
   partyNames?: string[];
+  triggers?: string[];
+  extraDay?: string;
+  extraTime?: string;
   /* Player Birthday holiday: month 1-12, day 1-31. */
   birthdayMonth?: number;
   birthdayDay?: number;
@@ -834,6 +837,9 @@ type DexEntry = {
     triggerName?: string;
     partyDexes?: number[];
     partyNames?: string[];
+    triggers?: string[];
+    extraDay?: string;
+    extraTime?: string;
     birthdayMonth?: number;
     birthdayDay?: number;
     staticEncounter?: boolean;
@@ -1347,6 +1353,11 @@ type EditorDraft = {
   staticEncounter: boolean;
   specialCondition: string;
   specialConditionOn: boolean;
+  triggerPartyOn: boolean;
+  triggerRadioOn: boolean;
+  triggerDateOn: boolean;
+  extraDay: string;
+  extraTime: string;
 };
 
 function clampInt(value: number, min: number, max: number): number {
@@ -1393,11 +1404,11 @@ function parseEntry(entry: DexEntry): DexRowValue {
   const reqPostGame =
     entry.value.reqPostGame === true || rawMethod === "Post Game";
   const reqKind =
-    method === "Specific Date/Time"
+    (method === "Specific Date/Time" || entry.value.triggers?.includes("date"))
       ? (entry.value.reqKind ?? "holiday")
       : undefined;
   let reqValue: string | undefined;
-  if (method === "Specific Date/Time") {
+  if (method === "Specific Date/Time" || entry.value.triggers?.includes("date")) {
     const saved = entry.value.reqValue ?? "";
     if (reqKind === "time") {
       reqValue =
@@ -1469,10 +1480,13 @@ function parseEntry(entry: DexEntry): DexRowValue {
       entry.value.period === "special" && !isWaterMethod(method)
         ? entry.value.staticEncounter === true
         : undefined,
-    partyDexes: method === "Pokemon on your party" ? (Array.isArray(entry.value.partyDexes) && entry.value.partyDexes.length ? entry.value.partyDexes.slice(0,6) : triggerDex != null ? [triggerDex] : []) : undefined,
-    partyNames: method === "Pokemon on your party" ? (Array.isArray(entry.value.partyDexes) && entry.value.partyDexes.length ? entry.value.partyDexes.slice(0,6).map((d:number)=>d===0?"Egg":pokemonByDex(d).label) : triggerName ? [triggerName] : []) : undefined,
+    partyDexes: (method === "Pokemon on your party" || entry.value.triggers?.includes("party")) ? (Array.isArray(entry.value.partyDexes) && entry.value.partyDexes.length ? entry.value.partyDexes.slice(0,6) : triggerDex != null ? [triggerDex] : []) : undefined,
+    partyNames: (method === "Pokemon on your party" || entry.value.triggers?.includes("party")) ? (Array.isArray(entry.value.partyDexes) && entry.value.partyDexes.length ? entry.value.partyDexes.slice(0,6).map((d:number)=>d===0?"Egg":pokemonByDex(d).label) : triggerName ? [triggerName] : []) : undefined,
+    triggers: entry.value.period === "special" ? entry.value.triggers : undefined,
+    extraDay: entry.value.extraDay,
+    extraTime: entry.value.extraTime,
     specialCondition:
-      entry.value.period === "special" && (entry.value.staticEncounter === true || method === "Pokemon on your party" || method === "Listening Pokegear Radio" || method === "Specific Date/Time") && !isWaterMethod(method)
+      entry.value.period === "special" && (entry.value.staticEncounter === true || method === "Pokemon on your party" || method === "Listening Pokegear Radio" || method === "Specific Date/Time" || (entry.value.triggers?.length ?? 0) > 0) && !isWaterMethod(method)
         ? (entry.value.specialCondition ?? "")
         : undefined,
   };
@@ -1491,30 +1505,24 @@ function displayName(row: { dex: number; name: string; form: string }): string {
   return `${label} ${row.form}`;
 }
 
-function conditionLabel(row: {
-  period: Period;
-  method?: string;
-  reqValue?: string;
-  triggerName?: string;
-  birthdayMonth?: number;
-  birthdayDay?: number;
-}): string {
+function conditionLabel(row: any): string {
   if (row.period === "day") return "Day only";
   if (row.period === "night") return "Night only";
-  if (row.method === "Pokemon on your party")
-    return row.partyNames?.length ? `Pokemon on your party (${row.partyNames.length}): ${row.partyNames.join(", ")}` : "Pokemon on your party";
-  if (row.method === "Specific Date/Time") {
-    if (
-      row.reqValue === "Player Birthday" &&
-      row.birthdayMonth &&
-      row.birthdayDay
-    ) {
-      const b = clampBirthday(row.birthdayMonth, row.birthdayDay);
-      return `Player Birthday · ${MONTH_SHORT[b.month - 1]} ${b.day}`;
-    }
-    return row.reqValue ?? HOLIDAYS[0];
+  const parts: string[] = [];
+  const party = row.method === "Pokemon on your party" || row.triggers?.includes("party");
+  const radio = row.method === "Listening Pokegear Radio" || row.triggers?.includes("radio");
+  const date = row.method === "Specific Date/Time" || row.triggers?.includes("date");
+  if (!party && !radio && !date) return row.method ?? METHODS[0];
+  if (row.method && !["Pokemon on your party","Listening Pokegear Radio","Specific Date/Time"].includes(row.method)) parts.push(row.method);
+  if (party) parts.push(row.partyNames?.length ? `Pokemon on your party (${row.partyNames.length}): ${row.partyNames.join(", ")}` : "Pokemon on your party");
+  if (radio) parts.push("Listening Pokegear Radio");
+  if (date) {
+    if (row.reqValue === "Player Birthday" && row.birthdayMonth && row.birthdayDay) { const b=clampBirthday(row.birthdayMonth,row.birthdayDay); parts.push(`Player Birthday · ${MONTH_SHORT[b.month-1]} ${b.day}`); }
+    else if (row.reqValue) parts.push(row.reqValue);
+    if (row.extraDay) parts.push(row.extraDay);
+    if (row.extraTime) parts.push(row.extraTime);
   }
-  return row.method ?? METHODS[0];
+  return parts.join(" · ");
 }
 
 function staticLabel(on?: boolean): string {
@@ -2212,7 +2220,7 @@ function EditorFields({
                 })}
               </div>
             )}
-            {draft.method === "Pokemon on your party" && (
+            {(draft.method === "Pokemon on your party" || draft.triggerPartyOn) && (
               <div className="mt-2">
                 <span className={fieldLabel}>Pokemon Needed in Party</span>
                 <select value={draft.partyCount} aria-label={`Pokemon needed in party, ${contextLabel}`} onChange={(e) => onChange({ ...draft, partyCount: Number(e.target.value) })} className="h-11 w-full rounded-lg border border-[var(--line)] bg-white px-3 text-base font-semibold text-[var(--ink)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
@@ -2226,7 +2234,7 @@ function EditorFields({
                 ))}
               </div>
             )}
-            {draft.method === "Specific Date/Time" && (
+            {(draft.method === "Specific Date/Time" || draft.triggerDateOn) && (
               <div className="mt-2">
                 <div className="flex flex-wrap gap-1.5" role="group" aria-label="Date/Time type">
                   {(
@@ -2380,7 +2388,38 @@ function EditorFields({
           </div>
         )}
       </div>
-                        {showMethod && !isWaterMethod(draft.method) && (
+                        {showMethod && (
+        <div className="min-w-0">
+          <span className={fieldLabel}>Additional Triggers</span>
+          <div className="flex flex-col gap-1.5">
+            {([["Pokemon on your party","triggerPartyOn"],["Listening Pokegear Radio","triggerRadioOn"],["Specific Date/Time","triggerDateOn"]] as const).map(([label,key]) => {
+              const locked = draft.method === label;
+              const on = locked || draft[key];
+              return (
+                <button key={key} type="button" role="switch" aria-checked={on} disabled={locked} aria-label={`${label} trigger, ${contextLabel}`}
+                  onClick={() => onChange({ ...draft, [key]: !draft[key] })}
+                  className={`flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left text-sm font-extrabold ${on ? "border-[var(--primary)] bg-[var(--primary)]/10 text-[var(--primary-deep)]" : "border-[var(--line)] bg-white text-[var(--ink)]"}`}>
+                  <span>{label}: {on ? "On" : "Off"}</span>
+                  <span aria-hidden="true" className={`relative h-7 w-[52px] shrink-0 rounded-full ${on ? "bg-[var(--primary)]" : "bg-gray-400"}`}><span className="absolute top-0.5 h-6 w-6 rounded-full bg-white shadow transition-all" style={{ left: on ? "calc(100% - 1.625rem)" : "0.125rem" }} /></span>
+                </button>
+              );
+            })}
+          </div>
+          {(draft.method === "Specific Date/Time" || draft.triggerDateOn) && (
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <div><span className={fieldLabel}>Day</span>
+                <select value={draft.extraDay} onChange={(e)=>onChange({...draft,extraDay:e.target.value})} aria-label={`Trigger day, ${contextLabel}`} className="h-11 w-full rounded-lg border border-[var(--line)] bg-white px-2 text-sm font-semibold text-[var(--ink)]">
+                  <option value="">Any Day</option>{WEEK_DAYS.map(d=><option key={d} value={d}>{d}</option>)}
+                </select></div>
+              <div><span className={fieldLabel}>Time</span>
+                <select value={draft.extraTime} onChange={(e)=>onChange({...draft,extraTime:e.target.value})} aria-label={`Trigger time, ${contextLabel}`} className="h-11 w-full rounded-lg border border-[var(--line)] bg-white px-2 text-sm font-semibold text-[var(--ink)]">
+                  <option value="">Any Time</option>{DAY_TIMES.map(d=><option key={d} value={d}>{d}</option>)}
+                </select></div>
+            </div>
+          )}
+        </div>
+      )}
+      {showMethod && !isWaterMethod(draft.method) && (
         <div className="min-w-0">
           <span className={fieldLabel}>Static Encounter</span>
           <button
@@ -2416,7 +2455,7 @@ function EditorFields({
               />
             </span>
           </button>
-          {(draft.staticEncounter || ["Pokemon on your party", "Listening Pokegear Radio", "Specific Date/Time"].includes(draft.method)) && (
+          {(draft.staticEncounter || draft.triggerPartyOn || draft.triggerRadioOn || draft.triggerDateOn || ["Pokemon on your party", "Listening Pokegear Radio", "Specific Date/Time"].includes(draft.method)) && (
             <div className="mt-2 min-w-0">
               {!draft.staticEncounter && (
                 <>
@@ -2747,8 +2786,8 @@ function AddedRow({
             {progression}
           </span>
         )}
-                                        {(isStatic || (row.specialCondition ?? "") !== "") && (
-          <input type="text" value={condition} onChange={(e) => setCondition(e.target.value)} onBlur={() => { if (condition.trim() !== (row.specialCondition ?? "")) void commit({ specialCondition: condition.trim() }); }} onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} placeholder="Special Condition" aria-label={`Special Condition, ${name}`} autoComplete="off" className="h-9 min-w-[12rem] flex-1 rounded-md border border-[var(--line)] bg-white px-2 text-sm font-semibold text-[var(--ink)] placeholder:font-normal placeholder:text-[var(--ink-soft)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+                                        {(row.specialCondition ?? "") !== "" && (
+          <span className="w-full text-sm font-semibold leading-snug text-[var(--ink)] [overflow-wrap:anywhere]">{row.specialCondition}</span>
         )}
         {activeNow && (
           <span className="rounded-full bg-[var(--primary)] px-2.5 py-1 text-xs font-extrabold tracking-wide text-white">
@@ -2793,6 +2832,11 @@ const EMPTY_DRAFT: EditorDraft = {
   staticEncounter: false,
   specialCondition: "",
   specialConditionOn: false,
+  triggerPartyOn: false,
+  triggerRadioOn: false,
+  triggerDateOn: false,
+  extraDay: "",
+  extraTime: "",
 };
 
 /* One of the only three Dex Nav editor columns. Clicking Add saves the
@@ -2848,9 +2892,12 @@ function EditorColumn({
       ...(meta.id === "special"
         ? {
             method: draft.method,
+            triggers: [draft.method === "Pokemon on your party" || draft.triggerPartyOn ? "party" : "", draft.method === "Listening Pokegear Radio" || draft.triggerRadioOn ? "radio" : "", draft.method === "Specific Date/Time" || draft.triggerDateOn ? "date" : ""].filter(Boolean),
+            extraDay: draft.extraDay || undefined,
+            extraTime: draft.extraTime || undefined,
             staticEncounter: isStatic,
-            ...((isStatic || (draft.specialConditionOn && ["Pokemon on your party", "Listening Pokegear Radio", "Specific Date/Time"].includes(draft.method))) ? { specialCondition: draft.specialCondition.trim() } : {}),
-            ...(draft.method === "Pokemon on your party"
+            ...((isStatic || (draft.specialConditionOn && (draft.triggerPartyOn || draft.triggerRadioOn || draft.triggerDateOn || ["Pokemon on your party", "Listening Pokegear Radio", "Specific Date/Time"].includes(draft.method)))) ? { specialCondition: draft.specialCondition.trim() } : {}),
+            ...((draft.method === "Pokemon on your party" || draft.triggerPartyOn)
               ? {
                   triggerDex: draft.partyDexes[0] ?? 0,
                   partyDexes: draft.partyDexes.slice(0, draft.partyCount),
@@ -2862,7 +2909,7 @@ function EditorColumn({
                       : pokemonByDex(draft.partyDexes[0] ?? 0).label,
                 }
               : {}),
-            ...(draft.method === "Specific Date/Time"
+            ...((draft.method === "Specific Date/Time" || draft.triggerDateOn)
               ? {
                   reqKind: draft.reqKind,
                   reqValue: draft.reqValue,
