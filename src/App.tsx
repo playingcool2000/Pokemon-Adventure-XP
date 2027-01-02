@@ -40,7 +40,7 @@ import {
 // @ts-ignore - supplied local asset
 import fulljhotoUrl from "./assets/2a596894abf80385-fulljhoto.webp";
 // @ts-ignore - supplied local asset
-import newbarkMapUrl from "./assets/c7d5c8234f77dad9-photo3876000196820077497.jpeg";
+import newbarkMapUrl from "./assets/newbark-map-header.webp";
 // @ts-ignore - supplied local asset
 import playerUrl from "./assets/d54c9832e7eb0e95-image_fe19f4c182d6.webp";
 // @ts-ignore - supplied local asset
@@ -998,14 +998,19 @@ function HeroPhoto({
 function Lightbox({
   src,
   alt,
+  map,
   onClose,
 }: {
   src: string;
   alt: string;
+  map?: boolean;
   onClose: () => void;
 }) {
   const [scale, setScale] = useState(1);
-  const clamp = (v: number) => Math.min(3, Math.max(1, Math.round(v * 10) / 10));
+  const [pos, setPos] = useState({ x: 0, y: 0 });
+  const gesture = useRef<{ dist: number; scale: number; x: number; y: number; px: number; py: number } | null>(null);
+  const clamp = (v: number) => Math.min(4, Math.max(1, Math.round(v * 100) / 100));
+  const resetView = () => { setScale(1); setPos({ x: 0, y: 0 }); };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -1014,10 +1019,7 @@ function Lightbox({
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", onKey);
-    };
+    return () => { document.body.style.overflow = prevOverflow; window.removeEventListener("keydown", onKey); };
   }, [onClose]);
 
   return (
@@ -1056,7 +1058,7 @@ function Lightbox({
             </button>
             <button
               type="button"
-              onClick={() => setScale(1)}
+              onClick={resetView}
               className="h-10 rounded-full bg-white/10 px-3 text-sm font-semibold text-white"
             >
               Reset
@@ -1071,17 +1073,46 @@ function Lightbox({
             </button>
           </div>
         </div>
-        <div className="max-h-[calc(100dvh-var(--safe-area-inset-top)-9rem)] w-full touch-pan-x touch-pan-y overflow-auto rounded-xl bg-black">
+        <div
+          className="flex max-h-[calc(100dvh-var(--safe-area-inset-top)-9rem)] w-full items-center justify-center overflow-hidden rounded-xl bg-black"
+          style={{ touchAction: map ? "none" : "pan-x pan-y" }}
+          onTouchStart={(e) => {
+            if (!map) return;
+            if (e.touches.length === 2) {
+              const dx = e.touches[0].clientX - e.touches[1].clientX;
+              const dy = e.touches[0].clientY - e.touches[1].clientY;
+              gesture.current = { dist: Math.hypot(dx, dy), scale, x: pos.x, y: pos.y, px: (e.touches[0].clientX + e.touches[1].clientX) / 2, py: (e.touches[0].clientY + e.touches[1].clientY) / 2 };
+            } else if (e.touches.length === 1) {
+              gesture.current = { dist: 0, scale, x: pos.x, y: pos.y, px: e.touches[0].clientX, py: e.touches[0].clientY };
+            }
+          }}
+          onTouchMove={(e) => {
+            if (!map || !gesture.current) return;
+            if (e.touches.length === 2 && gesture.current.dist > 0) {
+              const dx = e.touches[0].clientX - e.touches[1].clientX;
+              const dy = e.touches[0].clientY - e.touches[1].clientY;
+              setScale(clamp(gesture.current.scale * (Math.hypot(dx, dy) / gesture.current.dist)));
+              setPos({ x: gesture.current.x + ((e.touches[0].clientX + e.touches[1].clientX) / 2 - gesture.current.px), y: gesture.current.y + ((e.touches[0].clientY + e.touches[1].clientY) / 2 - gesture.current.py) });
+            } else if (e.touches.length === 1 && scale > 1) {
+              setPos({ x: gesture.current.x + (e.touches[0].clientX - gesture.current.px), y: gesture.current.y + (e.touches[0].clientY - gesture.current.py) });
+            }
+          }}
+          onTouchEnd={() => { if (scale <= 1) setPos({ x: 0, y: 0 }); }}
+          onMouseDown={(e) => { if (map && scale > 1) gesture.current = { dist: 0, scale, x: pos.x, y: pos.y, px: e.clientX, py: e.clientY }; }}
+          onMouseMove={(e) => { if (map && gesture.current && e.buttons === 1 && scale > 1) setPos({ x: gesture.current.x + (e.clientX - gesture.current.px), y: gesture.current.y + (e.clientY - gesture.current.py) }); }}
+        >
           <img
             src={src}
             alt={alt}
-            onClick={() => setScale((s) => (s >= 3 ? 1 : clamp(s + 0.5)))}
-            style={{ width: `${scale * 100}%` }}
-            className="mx-auto block h-auto max-w-none cursor-zoom-in object-contain"
+            draggable={false}
+            onClick={() => { if (!map) setScale((v) => (v >= 3 ? 1 : clamp(v + 0.5))); }}
+            onDoubleClick={() => { if (map) (scale > 1 ? resetView() : setScale(2)); }}
+            style={map ? { transform: `translate(${pos.x}px, ${pos.y}px) scale(${scale})` } : { width: `${scale * 100}%` }}
+            className={map ? "max-h-[calc(100dvh-var(--safe-area-inset-top)-9rem)] w-auto max-w-full cursor-grab select-none object-contain" : "mx-auto block h-auto max-w-none cursor-zoom-in object-contain"}
           />
         </div>
         <p className="mt-3 text-center text-xs text-white/70">
-          Tap the photo or use + / − to zoom. Scroll to pan while zoomed in.
+          {map ? "Pinch to zoom, drag to move in any direction. Double-tap to reset." : "Tap the photo or use + / \u2212 to zoom."}
         </p>
       </div>
     </div>
@@ -3146,6 +3177,7 @@ export default function App() {
   const [zoom, setZoom] = useState<{
     src: string;
     alt: string;
+    map?: boolean;
   } | null>(null);
 
   const selected = useMemo(
@@ -3249,7 +3281,7 @@ export default function App() {
         <JhotoMap
           selectedId={selectedId}
           onSelect={(area) => select(area, false)}
-          onZoom={() => setZoom({ src: fulljhotoUrl, alt: "Full Jhoto Map" })}
+          onZoom={() => setZoom({ src: fulljhotoUrl, alt: "Full Jhoto Map", map: true })}
         />
         {!selected && (
           <div id="guide-index">
@@ -3353,7 +3385,7 @@ export default function App() {
                 alt="Newbark Town map"
                 contain
                 onZoom={() =>
-                  setZoom({ src: newbarkMapUrl, alt: "Newbark Town map" })
+                  setZoom({ src: newbarkMapUrl, alt: "Newbark Town map", map: true })
                 }
               />
             </div>
@@ -3413,7 +3445,7 @@ export default function App() {
                 src={cherrygroveHeaderUrl}
                 alt="Cherrygrove City"
                 onZoom={() =>
-                  setZoom({ src: cherrygroveHeaderUrl, alt: "Cherrygrove City" })
+                  setZoom({ src: cherrygroveHeaderUrl, alt: "Cherrygrove City", map: true })
                 }
               />
             </div>
@@ -3450,7 +3482,7 @@ export default function App() {
               Route 29
             </h1>
             <div className="mt-4">
-              <HeroPhoto src={route29HeaderUrl} alt="Route 29" onZoom={() => setZoom({ src: route29HeaderUrl, alt: "Route 29" })} />
+              <HeroPhoto src={route29HeaderUrl} alt="Route 29" onZoom={() => setZoom({ src: route29HeaderUrl, alt: "Route 29", map: true })} />
             </div>
             <p className="mt-5 max-w-3xl text-[17px] leading-relaxed">
               Route 29 connects Newbark Town, through its south Route 29 Gate,
@@ -3473,13 +3505,8 @@ export default function App() {
         {selected?.id === "route-31" && (
           <article>
             <h1 className="font-display text-[clamp(2rem,7vw,3.25rem)] font-bold leading-[1.05]">Route 31</h1>
-            <div className="mt-4"><HeroPhoto src={route31HeaderUrl} alt="Route 31" onZoom={() => setZoom({ src: route31HeaderUrl, alt: "Route 31" })} /></div>
-            <p className="mt-5 max-w-3xl text-[17px] leading-relaxed">
-              Route 31 is the forest route north of Cherrygrove City. The dirt
-              path winds past a small pond and the Berrie Man House, through
-              tall grass beside the signpost, and past Mr. Pokemon House
-              before heading north.
-            </p>
+            <div className="mt-4"><HeroPhoto src={route31HeaderUrl} alt="Route 31" onZoom={() => setZoom({ src: route31HeaderUrl, alt: "Route 31", map: true })} /></div>
+            <p className="mt-5 max-w-3xl text-[17px] leading-relaxed">Route 31 is the forest route north of Cherrygrove City. The dirt path winds past a small pond and the Berrie Man House, through tall grass beside the signpost, and past Mr. Pokemon House before heading north.</p>
             <div className="mt-10"><GuideCardGrid title="Places" cards={ROUTE31_PLACES} onZoom={(card) => card.img && setZoom({ src: card.img, alt: card.name })} /></div>
             <div className="mt-10"><DexNav key="route-31" areaId="route-31" areaName="Route 31" /></div>
           </article>
@@ -3512,6 +3539,7 @@ export default function App() {
         <Lightbox
           src={zoom.src}
           alt={zoom.alt}
+          map={zoom.map}
           onClose={() => setZoom(null)}
         />
       )}
