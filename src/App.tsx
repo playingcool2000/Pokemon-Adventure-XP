@@ -64,7 +64,29 @@ import route29GateUrl from "./assets/736669f0503fe337-image_9932852e7ab2.webp";
 // @ts-ignore - supplied local asset
 import cherryPokeMartUrl from "./assets/a734ee0effb57add-image_91831d7034c6.webp";
 // @ts-ignore - supplied local asset
-import cherrygroveHeaderUrl from "./assets/f763f07278e8e448-image_235e04ae158b.webp";
+import cherrygroveHeaderUrl from "./assets/cherrygrove-map-header.webp";
+// @ts-ignore
+import route29HeaderUrl from "./assets/route29-map-header.webp";
+// @ts-ignore
+import route29WindmillHillUrl from "./assets/route29-windmill-hill.webp";
+// @ts-ignore
+import route29TurbinesUrl from "./assets/route29-windmill-turbines.webp";
+// @ts-ignore
+import route29GateNorthUrl from "./assets/route29-gate-north.webp";
+// @ts-ignore
+import route29GateSouthUrl from "./assets/route29-gate-south.webp";
+// @ts-ignore
+import route29Route26Url from "./assets/route29-route-26.webp";
+// @ts-ignore
+import route31HeaderUrl from "./assets/route31-map-header.webp";
+// @ts-ignore
+import route31BerryUrl from "./assets/route31-berry-man-house.webp";
+// @ts-ignore
+import route31MrPokemonUrl from "./assets/route31-mr-pokemon-house.webp";
+// @ts-ignore
+import route31PondUrl from "./assets/route31-pond.webp";
+// @ts-ignore
+import route31TallGrassUrl from "./assets/route31-tall-grass.webp";
 /* The remaining Newbark place photos and all Cherrygrove photos are
    plain filename strings in the img field below (e.g.
    "trainer-school.webp"), rendered directly as the img src. */
@@ -391,6 +413,12 @@ const ROUTE29_PLACES: GuideCard[] = [
   { name: "Route 29 Gate (North)", img: route29GateNorthUrl, en: "The north gate of Route 29, where the road enters Cherrygrove City.", tl: "" },
   { name: "Route 29 Gate (South)", img: route29GateSouthUrl, en: "The south gate of Route 29, where the road enters Newbark Town.", tl: "" },
   { name: "Route 26", img: route29Route26Url, en: "The branch road east of Route 29, heading toward Tohjo Falls.", tl: "" },
+];
+const ROUTE31_PLACES: GuideCard[] = [
+  { name: "Berrie Man House", img: route31BerryUrl, en: "A red-roof house beside the path, surrounded by Apricorn trees. Berrie Man gives the player an Apricorn Box here.", tl: "" },
+  { name: "Mr. Pokemon House", img: route31MrPokemonUrl, en: "A dark-roof house in the northeast of Route 31, near the tall grass. Mr. Pokemon gives the player a Mystery Egg here.", tl: "" },
+  { name: "Pond", img: route31PondUrl, en: "A small pond in the southwest of Route 31, beside the dirt path.", tl: "" },
+  { name: "Tall Grass", img: route31TallGrassUrl, en: "A patch of tall grass in the center of Route 31, beside the signpost.", tl: "" },
 ];
 
 /* --------------------- Full Jhoto map pins & labels ---------------------- */
@@ -812,7 +840,7 @@ type DexEntry = {
 
 async function api(action: string, args: Record<string, any>) {
   const key = "dexnav:" + args.collection;
-  const rows = JSON.parse(localStorage.getItem(key) || "[]");
+  let rows:any[] = []; try { rows = JSON.parse(localStorage.getItem(key) || "[]"); if (!Array.isArray(rows)) rows = []; } catch { rows = []; }
   if (action === "records.list") return { records: rows };
   if (action === "records.create") { const r={id:Date.now().toString(36)+Math.random().toString(36).slice(2), value:args.value}; rows.push(r); localStorage.setItem(key,JSON.stringify(rows)); return r; }
   if (action === "records.replace") { const i=rows.findIndex((r:any)=>r.id===args.id); if(i>=0) rows[i]={id:args.id,value:args.value}; localStorage.setItem(key,JSON.stringify(rows)); return rows[i]; }
@@ -2415,9 +2443,7 @@ function EditorFields({
 /* One added Pokemon in the list below the editor columns:
    Pokemon | Level (editable From-To) | Encounter Rate (editable) | condition */
 function PokemonIcon({ dex, name, form }: { dex?: number; name?: string; form?: string }) {
-  const safeDex = Number(dex) || 0;
-  const safeName = String(name || "");
-  const safeForm = String(form || "");
+  const safeDex = Number(dex) || 0; const safeName = String(name || ""); const safeForm = String(form || "");
   const base = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${safeDex}.png`;
   const [src, setSrc] = useState(base);
   useEffect(() => {
@@ -3438,10 +3464,27 @@ export default function App() {
           </article>
         )}
 
+
+        {selected?.id === "route-31" && (
+          <article>
+            <h1 className="font-display text-[clamp(2rem,7vw,3.25rem)] font-bold leading-[1.05]">Route 31</h1>
+            <div className="mt-4"><HeroPhoto src={route31HeaderUrl} alt="Route 31" onZoom={() => setZoom({ src: route31HeaderUrl, alt: "Route 31" })} /></div>
+            <p className="mt-5 max-w-3xl text-[17px] leading-relaxed">
+              Route 31 is the forest route north of Cherrygrove City. The dirt
+              path winds past a small pond and the Berrie Man House, through
+              tall grass beside the signpost, and past Mr. Pokemon House
+              before heading north.
+            </p>
+            <div className="mt-10"><GuideCardGrid title="Places" cards={ROUTE31_PLACES} onZoom={(card) => card.img && setZoom({ src: card.img, alt: card.name })} /></div>
+            <div className="mt-10"><DexNav key="route-31" areaId="route-31" areaName="Route 31" /></div>
+          </article>
+        )}
+
         {selected &&
           selected.id !== "newbark-town" &&
           selected.id !== "cherrygrove-city" &&
-          selected.id !== "route-29" && (
+          selected.id !== "route-29" &&
+          selected.id !== "route-31" && (
             <article>
               <h1 className="font-display text-[clamp(2rem,7vw,3.25rem)] font-bold leading-[1.05] [overflow-wrap:anywhere]">
                 {selected.name}
